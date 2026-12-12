@@ -1,5 +1,5 @@
 {
-  "run_id": "E2E-481fd7d6",
+  "run_id": "E2E-aac9fa77",
   "versions": [
     {
       "artifact_key": "dataset",
@@ -7,7 +7,7 @@
       "metadata": {
         "source": "synthetic_enterprise_v1"
       },
-      "updated_at": "2026-12-12T11:55:22.574776+00:00"
+      "updated_at": "2026-12-12T12:25:25.274819+00:00"
     },
     {
       "artifact_key": "feature_definitions",
@@ -15,7 +15,7 @@
       "metadata": {
         "skew_guard": "shared_transforms_py"
       },
-      "updated_at": "2026-12-12T11:55:22.575029+00:00"
+      "updated_at": "2026-12-12T12:25:25.275307+00:00"
     },
     {
       "artifact_key": "pipeline",
@@ -23,7 +23,7 @@
       "metadata": {
         "owner": "L&D AI Platform"
       },
-      "updated_at": "2026-12-12T11:55:22.574494+00:00"
+      "updated_at": "2026-12-12T12:25:25.274515+00:00"
     },
     {
       "artifact_key": "scoring_ruleset",
@@ -35,11 +35,11 @@
           "JD-POC-GENAI-2026-v1": "2026-11-20"
         }
       },
-      "updated_at": "2026-12-12T11:55:22.575270+00:00"
+      "updated_at": "2026-12-12T12:25:25.275585+00:00"
     }
   ],
   "ingestion_summary": {
-    "run_id": "E2E-481fd7d6",
+    "run_id": "E2E-aac9fa77",
     "retries_used": {
       "profiles": 1,
       "jds": 1,
@@ -678,7 +678,7 @@
       "dataset_version": "2026.12.12-v1",
       "feature_def_version": "fs-v2.1.0",
       "ruleset_version": "plan-rules-v1.4.0",
-      "generated_at": "2026-12-12T11:55:22.694908+00:00",
+      "generated_at": "2026-12-12T12:25:25.401982+00:00",
       "human_approval_required": true,
       "human_approval_status": "DRAFT_AWAITING_MANAGER_AND_LD_APPROVAL",
       "must_not_do_guardrail": "AI-generated recommendation only. Never auto-approves promotions or fails probation.",
@@ -869,7 +869,7 @@
       "dataset_version": "2026.12.12-v1",
       "feature_def_version": "fs-v2.1.0",
       "ruleset_version": "plan-rules-v1.4.0",
-      "generated_at": "2026-12-12T11:55:22.703910+00:00",
+      "generated_at": "2026-12-12T12:25:25.411523+00:00",
       "human_approval_required": true,
       "human_approval_status": "DRAFT_AWAITING_MANAGER_AND_LD_APPROVAL",
       "must_not_do_guardrail": "AI-generated recommendation only. Never auto-approves promotions or fails probation.",
@@ -1034,7 +1034,7 @@
       "dataset_version": "2026.12.12-v1",
       "feature_def_version": "fs-v2.1.0",
       "ruleset_version": "plan-rules-v1.4.0",
-      "generated_at": "2026-12-12T11:55:22.713088+00:00",
+      "generated_at": "2026-12-12T12:25:25.420977+00:00",
       "human_approval_required": true,
       "human_approval_status": "DRAFT_AWAITING_MANAGER_AND_LD_APPROVAL",
       "must_not_do_guardrail": "AI-generated recommendation only. Never auto-approves promotions or fails probation.",
@@ -1227,7 +1227,7 @@
       "dataset_version": "2026.12.12-v1",
       "feature_def_version": "fs-v2.1.0",
       "ruleset_version": "plan-rules-v1.4.0",
-      "generated_at": "2026-12-12T11:55:22.721808+00:00",
+      "generated_at": "2026-12-12T12:25:25.430666+00:00",
       "human_approval_required": true,
       "human_approval_status": "DRAFT_AWAITING_MANAGER_AND_LD_APPROVAL",
       "must_not_do_guardrail": "AI-generated recommendation only. Never auto-approves promotions or fails probation.",
@@ -1424,7 +1424,7 @@
       "dataset_version": "2026.12.12-v1",
       "feature_def_version": "fs-v2.1.0",
       "ruleset_version": "plan-rules-v1.4.0",
-      "generated_at": "2026-12-12T11:55:22.737131+00:00",
+      "generated_at": "2026-12-12T12:25:25.446810+00:00",
       "human_approval_required": true,
       "human_approval_status": "DRAFT_AWAITING_MANAGER_AND_LD_APPROVAL",
       "must_not_do_guardrail": "AI-generated recommendation only. Never auto-approves promotions or fails probation.",
@@ -1619,7 +1619,7 @@
           3
         ],
         "prerequisite_order_preserved": true,
-        "latency_ms": 0.38,
+        "latency_ms": 0.37,
         "module_diffs": [
           {
             "module_id": "MOD-OTEL-04",
@@ -1672,7 +1672,7 @@
             "shifted": false
           }
         ],
-        "recorded_at": "2026-12-12T11:55:22.737080+00:00"
+        "recorded_at": "2026-12-12T12:25:25.446760+00:00"
       }
     },
     "EMP-102": {
@@ -1685,7 +1685,7 @@
       "dataset_version": "2026.12.12-v1",
       "feature_def_version": "fs-v2.1.0",
       "ruleset_version": "plan-rules-v1.4.0",
-      "generated_at": "2026-12-12T11:55:22.752751+00:00",
+      "generated_at": "2026-12-12T12:25:25.463392+00:00",
       "human_approval_required": true,
       "human_approval_status": "DRAFT_AWAITING_MANAGER_AND_LD_APPROVAL",
       "must_not_do_guardrail": "AI-generated recommendation only. Never auto-approves promotions or fails probation.",
@@ -1853,7 +1853,7 @@
           3
         ],
         "prerequisite_order_preserved": true,
-        "latency_ms": 0.45,
+        "latency_ms": 0.48,
         "module_diffs": [
           {
             "module_id": "MOD-FS-06",
@@ -1896,7 +1896,7 @@
             "shifted": true
           }
         ],
-        "recorded_at": "2026-12-12T11:55:22.752703+00:00"
+        "recorded_at": "2026-12-12T12:25:25.463341+00:00"
       }
     },
     "EMP-103": {
@@ -1909,7 +1909,7 @@
       "dataset_version": "2026.12.12-v1",
       "feature_def_version": "fs-v2.1.0",
       "ruleset_version": "plan-rules-v1.4.0",
-      "generated_at": "2026-12-12T11:55:22.767920+00:00",
+      "generated_at": "2026-12-12T12:25:25.479615+00:00",
       "human_approval_required": true,
       "human_approval_status": "DRAFT_AWAITING_MANAGER_AND_LD_APPROVAL",
       "must_not_do_guardrail": "AI-generated recommendation only. Never auto-approves promotions or fails probation.",
@@ -2105,7 +2105,7 @@
           2
         ],
         "prerequisite_order_preserved": true,
-        "latency_ms": 0.43,
+        "latency_ms": 0.45,
         "module_diffs": [
           {
             "module_id": "MOD-PY-11",
@@ -2158,7 +2158,7 @@
             "shifted": true
           }
         ],
-        "recorded_at": "2026-12-12T11:55:22.767860+00:00"
+        "recorded_at": "2026-12-12T12:25:25.479558+00:00"
       }
     },
     "EMP-LEAK-901": {
@@ -2171,7 +2171,7 @@
       "dataset_version": "2026.12.12-v1",
       "feature_def_version": "fs-v2.1.0",
       "ruleset_version": "plan-rules-v1.4.0",
-      "generated_at": "2026-12-12T11:55:22.721808+00:00",
+      "generated_at": "2026-12-12T12:25:25.430666+00:00",
       "human_approval_required": true,
       "human_approval_status": "DRAFT_AWAITING_MANAGER_AND_LD_APPROVAL",
       "must_not_do_guardrail": "AI-generated recommendation only. Never auto-approves promotions or fails probation.",
@@ -2374,7 +2374,7 @@
         3
       ],
       "prerequisite_order_preserved": true,
-      "latency_ms": 0.38,
+      "latency_ms": 0.37,
       "module_diffs": [
         {
           "module_id": "MOD-OTEL-04",
@@ -2427,7 +2427,7 @@
           "shifted": false
         }
       ],
-      "recorded_at": "2026-12-12T11:55:22.737080+00:00"
+      "recorded_at": "2026-12-12T12:25:25.446760+00:00"
     },
     {
       "diff_id": "DIFF-PLAN-EMP-102-v1-v2-EVT-LEAVE-102",
@@ -2444,7 +2444,7 @@
         3
       ],
       "prerequisite_order_preserved": true,
-      "latency_ms": 0.45,
+      "latency_ms": 0.48,
       "module_diffs": [
         {
           "module_id": "MOD-FS-06",
@@ -2487,7 +2487,7 @@
           "shifted": true
         }
       ],
-      "recorded_at": "2026-12-12T11:55:22.752703+00:00"
+      "recorded_at": "2026-12-12T12:25:25.463341+00:00"
     },
     {
       "diff_id": "DIFF-PLAN-EMP-103-v1-v2-EVT-POC-103",
@@ -2504,7 +2504,7 @@
         2
       ],
       "prerequisite_order_preserved": true,
-      "latency_ms": 0.43,
+      "latency_ms": 0.45,
       "module_diffs": [
         {
           "module_id": "MOD-PY-11",
@@ -2557,7 +2557,7 @@
           "shifted": true
         }
       ],
-      "recorded_at": "2026-12-12T11:55:22.767860+00:00"
+      "recorded_at": "2026-12-12T12:25:25.479558+00:00"
     }
   ],
   "drift_report": {

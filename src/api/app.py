@@ -30,9 +30,13 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(
-    title="Enterprise L&D Competency, Onboarding & Career Progression Pipeline",
+    title="Enterprise L&D Competency, Onboarding & Career Progression Pipeline (Group 64)",
     version="1.2.0",
-    description="End-to-End Governed Data & Feature Pipeline with DPDP Controls, Unified Feature Store & Dynamic Scheduling.",
+    description=(
+        "End-to-End Governed Data & Feature Pipeline with DPDP Controls, Unified Feature Store & Dynamic Scheduling. "
+        "Group 64: Navneet Sharma (2025AC05038), Neelabh Sharma (2025AC05304), "
+        "Prasanna Venkatesan Gopinathan (2025AC05356), Palla Jairam (2025AD05086), Nikhil Sharma (2025AC05986)."
+    ),
     lifespan=lifespan,
 )
 

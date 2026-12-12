@@ -1,6 +1,23 @@
-"""System-wide configuration, version pins, DPDP rules, and RBAC matrix."""
+"""System-wide configuration, version pins, DPDP rules, and RBAC matrix.
+
+Group 64:
+- Navneet Sharma (2025AC05038)
+- Neelabh Sharma (2025AC05304)
+- Prasanna Venkatesan Gopinathan (2025AC05356)
+- Palla Jairam (2025AD05086)
+- Nikhil Sharma (2025AC05986)
+"""
 
 from pathlib import Path
+
+GROUP_NUMBER = 64
+GROUP_MEMBERS = [
+    {"name": "Navneet Sharma", "id": "2025AC05038"},
+    {"name": "Neelabh Sharma", "id": "2025AC05304"},
+    {"name": "Prasanna Venkatesan Gopinathan", "id": "2025AC05356"},
+    {"name": "Palla Jairam", "id": "2025AD05086"},
+    {"name": "Nikhil Sharma", "id": "2025AC05986"},
+]
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"

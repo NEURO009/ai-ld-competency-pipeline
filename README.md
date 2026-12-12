@@ -1,7 +1,17 @@
 # Enterprise AI L&D Competency, Onboarding & Career Progression Pipeline
 
-**Architecting AI Systems – Assignment I**  
+**Architecting AI Systems – Assignment I (Group 64)**  
 End-to-End Governed Data & Feature Pipeline supporting New-Hire Onboarding (with Week-1 unsaid expectations), Internal Promotion & Role Growth, and Rapid Work-Stack / PoC Shifts.
+
+### Group 64 — Team Members
+
+| Member Name | Student ID |
+|---|---|
+| Navneet Sharma | `2025AC05038` |
+| Neelabh Sharma | `2025AC05304` |
+| Prasanna Venkatesan Gopinathan | `2025AC05356` |
+| Palla Jairam | `2025AD05086` |
+| Nikhil Sharma | `2025AC05986` |
 
 ---
 

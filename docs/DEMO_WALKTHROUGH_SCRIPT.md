@@ -1,5 +1,8 @@
 # Demo Walkthrough Script (<= 5 Minutes)
 
+**Architecting AI Systems – Assignment I | Group 64**  
+**Team Members:** Navneet Sharma (`2025AC05038`), Neelabh Sharma (`2025AC05304`), Prasanna Venkatesan Gopinathan (`2025AC05356`), Palla Jairam (`2025AD05086`), Nikhil Sharma (`2025AC05986`)
+
 This walkthrough covers every item required by the Assignment I Demo Rubric:
 1. **Quality Gates (Pass vs. Quarantine) & DPDP Privacy Scrubbing**
 2. **Unified Feature Store (Zero Skew, Temporal Leakage Guard, Fairness Parity)**

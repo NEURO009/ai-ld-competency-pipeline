@@ -69,18 +69,26 @@ def build_report() -> Path:
     story = []
 
     # Title Block
-    story.append(Paragraph("Architecting AI Systems – Assignment I", small))
+    story.append(Paragraph("Architecting AI Systems – Assignment I | Group 64", small))
     story.append(Paragraph("End-to-End Data &amp; Feature Pipeline for an AI-Enabled L&amp;D Competency, Onboarding &amp; Career Progression System", title_style))
-    story.append(Spacer(1, 0.15 * cm))
+    story.append(Spacer(1, 0.12 * cm))
     story.append(
         Paragraph(
-            "<b>Author:</b> Navneet Sharma (GitHub: NEURO009) &nbsp;|&nbsp; "
+            "<b>Group Number:</b> 64 &nbsp;|&nbsp; "
             "<b>Pipeline Version:</b> 1.2.0 &nbsp;|&nbsp; <b>Feature Registry:</b> fs-v2.1.0 &nbsp;|&nbsp; "
             "<b>Dataset Snapshot:</b> 2026.12.12-v1",
             small,
         )
     )
-    story.append(Spacer(1, 0.25 * cm))
+    story.append(Spacer(1, 0.12 * cm))
+    team_tbl = [
+        ["Group 64 Member", "Student ID", "Group 64 Member", "Student ID"],
+        ["Navneet Sharma", "2025AC05038", "Palla Jairam", "2025AD05086"],
+        ["Neelabh Sharma", "2025AC05304", "Nikhil Sharma", "2025AC05986"],
+        ["Prasanna Venkatesan Gopinathan", "2025AC05356", "", ""],
+    ]
+    story.append(_styled_table(team_tbl, col_widths=[5.8 * cm, 3.0 * cm, 5.8 * cm, 3.0 * cm], header_bg="#0f172a", header_style=tbl_hdr, cell_style=small))
+    story.append(Spacer(1, 0.2 * cm))
 
     # Executive Summary
     story.append(Paragraph("Executive Summary", h1))
@@ -262,8 +270,8 @@ def build_report() -> Path:
         rightMargin=1.5 * cm,
         topMargin=1.3 * cm,
         bottomMargin=1.3 * cm,
-        title="Enterprise L&D Data & Feature Pipeline Report",
-        author="Navneet Sharma",
+        title="Enterprise L&D Data & Feature Pipeline Report (Group 64)",
+        author="Group 64: Navneet Sharma, Neelabh Sharma, Prasanna Venkatesan Gopinathan, Palla Jairam, Nikhil Sharma",
     )
     doc.build(story)
     print(f"Generated PDF report at {out_pdf} ({out_pdf.stat().st_size / 1024:.1f} KB)")
