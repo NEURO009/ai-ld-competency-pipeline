@@ -1,0 +1,324 @@
+[
+  {
+    "module_id": "MOD-K8S-01",
+    "title": "Kubernetes Production Patterns & Pod Lifecycle",
+    "domain": "platform",
+    "tracks": ["onboarding", "workstack_poc"],
+    "skills_covered": ["kubernetes"],
+    "prerequisites": [],
+    "duration_hours": 3.0,
+    "difficulty": "intermediate",
+    "summary": "Covers Kubernetes deployments, readiness probes, PDBs, resource quotas, and debugging crash loops.",
+    "evaluation_template": {
+      "task_title": "Harden a multi-replica FastAPI Deployment manifest with HPA and PDB",
+      "deliverable_type": "Hands-on Lab + PR Review",
+      "rubric_criteria": [
+        "Liveness & readiness probes correctly isolated",
+        "PodDisruptionBudget prevents zero-availability during node drain",
+        "Zero privilege escalation in SecurityContext"
+      ],
+      "pass_threshold": 4.0,
+      "scale_max": 5.0,
+      "reviewer_role": "sme_assessor"
+    }
+  },
+  {
+    "module_id": "MOD-ARGO-02",
+    "title": "ArgoCD GitOps Canary Promotion & Release Freeze Runbook",
+    "domain": "platform",
+    "tracks": ["onboarding"],
+    "skills_covered": ["argocd"],
+    "prerequisites": ["MOD-K8S-01"],
+    "duration_hours": 3.5,
+    "difficulty": "intermediate",
+    "summary": "Covers ArgoCD sync waves, App-of-Apps, Tuesday/Thursday canary promotion gates, and automated rollback.",
+    "evaluation_template": {
+      "task_title": "Execute staged ArgoCD canary promotion and simulated rollback in staging",
+      "deliverable_type": "Live Staging Demo + Runbook Check",
+      "rubric_criteria": [
+        "Canary analysis template halts rollout on >1% 5xx spike",
+        "Rollback completed within 3 minutes with clean Git revert",
+        "Tuesday/Thursday freeze checklist signed off"
+      ],
+      "pass_threshold": 4.0,
+      "scale_max": 5.0,
+      "reviewer_role": "sme_assessor"
+    }
+  },
+  {
+    "module_id": "MOD-REDIS-03",
+    "title": "Redis Cluster Hash-Tags & Safe Lua Rate Limiting",
+    "domain": "platform",
+    "tracks": ["onboarding"],
+    "skills_covered": ["redis_cluster"],
+    "prerequisites": ["MOD-K8S-01"],
+    "duration_hours": 2.5,
+    "difficulty": "advanced",
+    "summary": "Replaces legacy single-node KEYS scripts with cluster-safe {tenant} hash-tagged sliding-window Lua scripts.",
+    "evaluation_template": {
+      "task_title": "Refactor legacy Redis Lua rate-limiter for 6-node Redis Cluster without CROSSSLOT errors",
+      "deliverable_type": "Code PR + Load Test Report",
+      "rubric_criteria": [
+        "Eliminates O(N) KEYS command completely",
+        "All keys share {tenant_id} hash slot",
+        "p99 latency stays under 3ms at 5k RPS"
+      ],
+      "pass_threshold": 4.2,
+      "scale_max": 5.0,
+      "reviewer_role": "sme_assessor"
+    }
+  },
+  {
+    "module_id": "MOD-OTEL-04",
+    "title": "OpenTelemetry Distributed Tracing & Grafana Burn-Rate SLOs",
+    "domain": "observability",
+    "tracks": ["onboarding", "workstack_poc"],
+    "skills_covered": ["opentelemetry", "slo_incident_handoff"],
+    "prerequisites": [],
+    "duration_hours": 3.0,
+    "difficulty": "intermediate",
+    "summary": "Instrument FastAPI with OTel spans, export to Tempo/Prometheus, and wire multi-window SLO burn-rate alerts.",
+    "evaluation_template": {
+      "task_title": "Instrument checkout endpoint with OTel and link PagerDuty SLO burn-rate dashboard",
+      "deliverable_type": "Dashboard + Trace Walkthrough",
+      "rubric_criteria": [
+        "Trace context propagated across HTTP and Redis calls",
+        "Fast-burn (2% in 1h) and slow-burn (5% in 6h) alerts configured",
+        "On-call escalation runbook linked in PR template"
+      ],
+      "pass_threshold": 4.0,
+      "scale_max": 5.0,
+      "reviewer_role": "manager"
+    }
+  },
+  {
+    "module_id": "MOD-SRE-05",
+    "title": "Team Incident Handoff, Release Freeze & SRE Escalation Protocols",
+    "domain": "observability",
+    "tracks": ["onboarding"],
+    "skills_covered": ["slo_incident_handoff"],
+    "prerequisites": ["MOD-OTEL-04"],
+    "duration_hours": 2.0,
+    "difficulty": "foundational",
+    "summary": "Operationalizes undocumented team handoff norms, Slack #plat-war-room triage, and post-mortem blameless templates.",
+    "evaluation_template": {
+      "task_title": "Shadow one on-call handoff and produce a blameless game-day incident drill note",
+      "deliverable_type": "Game-Day Drill Sign-Off",
+      "rubric_criteria": [
+        "Accurate timeline reconstruction from OTel trace IDs",
+        "Clear severity classification and rollback decision tree",
+        "Stakeholder communication summary meets SRE template"
+      ],
+      "pass_threshold": 4.0,
+      "scale_max": 5.0,
+      "reviewer_role": "manager"
+    }
+  },
+  {
+    "module_id": "MOD-FS-06",
+    "title": "Unified Offline/Online Feature Store Architecture",
+    "domain": "ai_platform",
+    "tracks": ["promotion"],
+    "skills_covered": ["feature_store_design", "duckdb_olap"],
+    "prerequisites": [],
+    "duration_hours": 4.0,
+    "difficulty": "advanced",
+    "summary": "Design dual-store feature serving (DuckDB/Parquet offline + Redis/SQLite online) with registry lineage.",
+    "evaluation_template": {
+      "task_title": "Build a point-in-time unified feature store module serving batch and real-time APIs",
+      "deliverable_type": "Architecture Spec + Working Prototype",
+      "rubric_criteria": [
+        "Offline and online feature vectors match within 1e-6 tolerance",
+        "Feature registry documents formula, owner, and SLA",
+        "Serving p95 latency under 15ms"
+      ],
+      "pass_threshold": 4.2,
+      "scale_max": 5.0,
+      "reviewer_role": "sme_assessor"
+    }
+  },
+  {
+    "module_id": "MOD-SKEW-07",
+    "title": "Preventing Training-Serving Skew & Temporal Data Leakage",
+    "domain": "ai_platform",
+    "tracks": ["promotion"],
+    "skills_covered": ["skew_leakage_governance"],
+    "prerequisites": ["MOD-FS-06"],
+    "duration_hours": 3.5,
+    "difficulty": "advanced",
+    "summary": "Eliminate offline/online transformation divergence, enforce as_of_timestamp joins, and audit fairness parity.",
+    "evaluation_template": {
+      "task_title": "Audit a leaking ML feature pipeline, add temporal guards, and prove zero skew in CI",
+      "deliverable_type": "Leakage Audit Report + Pytest Suite",
+      "rubric_criteria": [
+        "Detects and blocks post-cutoff label leakage automatically",
+        "Single transform artifact shared between training and serving",
+        "Fairness parity check passes across protected shift/leave cohorts"
+      ],
+      "pass_threshold": 4.3,
+      "scale_max": 5.0,
+      "reviewer_role": "sme_assessor"
+    }
+  },
+  {
+    "module_id": "MOD-DPDP-08",
+    "title": "Enterprise Data Governance & India DPDP Act 2023 Engineering",
+    "domain": "governance",
+    "tracks": ["promotion", "onboarding"],
+    "skills_covered": ["dpdp_data_governance"],
+    "prerequisites": [],
+    "duration_hours": 2.5,
+    "difficulty": "intermediate",
+    "summary": "Implement PII tokenization vaults, consent/purpose limitation, RBAC field masking, and right-to-erasure workflows.",
+    "evaluation_template": {
+      "task_title": "Implement automated PII scrubber and RBAC projection gateway for HR & L&D records",
+      "deliverable_type": "Security Design Review + Automated Tests",
+      "rubric_criteria": [
+        "Aadhaar, PAN, phone, email, and medical text scrubbed before Silver",
+        "RBAC matrix verified across all 4 personas",
+        "Consent & retention TTL metadata enforced"
+      ],
+      "pass_threshold": 4.0,
+      "scale_max": 5.0,
+      "reviewer_role": "sme_assessor"
+    }
+  },
+  {
+    "module_id": "MOD-LLMEVAL-09",
+    "title": "LLM & RAG Evaluation Ops: Faithfulness, Drift & Guardrails",
+    "domain": "genai",
+    "tracks": ["promotion", "workstack_poc"],
+    "skills_covered": ["llm_eval_ops", "prompt_guardrails"],
+    "prerequisites": [],
+    "duration_hours": 3.0,
+    "difficulty": "intermediate",
+    "summary": "Build automated evaluation harnesses measuring retrieval recall, faithfulness, hallucination rate, and prompt injection defense.",
+    "evaluation_template": {
+      "task_title": "Create a 50-query golden evaluation suite with automated faithfulness & guardrail gates",
+      "deliverable_type": "Eval Harness Repo + Benchmark Dashboard",
+      "rubric_criteria": [
+        "Faithfulness >= 0.88 and Context Recall >= 0.85 on golden set",
+        "Prompt injection test cases blocked 100%",
+        "Latency and token cost logged per eval run"
+      ],
+      "pass_threshold": 4.0,
+      "scale_max": 5.0,
+      "reviewer_role": "sme_assessor"
+    }
+  },
+  {
+    "module_id": "MOD-ADR-10",
+    "title": "Staff Engineering: Writing High-Impact ADRs & Cross-Squad Alignment",
+    "domain": "leadership",
+    "tracks": ["promotion"],
+    "skills_covered": ["architecture_adr", "multi_squad_leadership"],
+    "prerequisites": ["MOD-FS-06"],
+    "duration_hours": 3.0,
+    "difficulty": "advanced",
+    "summary": "Structure trade-off matrices, non-functional budgets, and stakeholder review RFCs for Staff+ architecture sign-off.",
+    "evaluation_template": {
+      "task_title": "Author and defend an Architecture Decision Record (ADR) before the Staff Review Board",
+      "deliverable_type": "ADR Document + 20-min Architecture Defense",
+      "rubric_criteria": [
+        "Quantifies latency, cost, and operational trade-offs across 3 options",
+        "Defines explicit must-not-do guardrails and rollback plan",
+        "Incorporates feedback from Security, SRE, and Product stakeholders"
+      ],
+      "pass_threshold": 4.2,
+      "scale_max": 5.0,
+      "reviewer_role": "manager"
+    }
+  },
+  {
+    "module_id": "MOD-PY-11",
+    "title": "Python 3.12 Async Microservices Fast-Track for Java Engineers",
+    "domain": "genai",
+    "tracks": ["workstack_poc"],
+    "skills_covered": ["python"],
+    "prerequisites": [],
+    "duration_hours": 3.0,
+    "difficulty": "foundational",
+    "summary": "Bridge Spring Boot / JVM patterns to Python typing, Pydantic v2, asyncio, FastAPI, and pytest.",
+    "evaluation_template": {
+      "task_title": "Port a Spring Boot REST endpoint to typed async FastAPI with Pydantic validation",
+      "deliverable_type": "Code Submission + Pytest Pass",
+      "rubric_criteria": [
+        "Strict Pydantic v2 request/response models",
+        "Async I/O without blocking the event loop",
+        "Unit test coverage >= 85%"
+      ],
+      "pass_threshold": 3.8,
+      "scale_max": 5.0,
+      "reviewer_role": "sme_assessor"
+    }
+  },
+  {
+    "module_id": "MOD-RAG-12",
+    "title": "Hybrid RAG with pgvector + BM25 & Chunking Provenance",
+    "domain": "genai",
+    "tracks": ["workstack_poc"],
+    "skills_covered": ["hybrid_rag_pgvector"],
+    "prerequisites": ["MOD-PY-11"],
+    "duration_hours": 3.5,
+    "difficulty": "intermediate",
+    "summary": "Implement reciprocal-rank-fusion hybrid retrieval over pgvector embeddings and BM25 lexical scores with citation provenance.",
+    "evaluation_template": {
+      "task_title": "Build a hybrid pgvector + BM25 retriever returning exact source chunk citations",
+      "deliverable_type": "Working Retriever Service + Recall Benchmark",
+      "rubric_criteria": [
+        "Hybrid RRF outperforms dense-only retrieval on acronym queries",
+        "Every answer chunk preserves document ID and section provenance",
+        "Metadata ACL filtering blocks unauthorized chunks"
+      ],
+      "pass_threshold": 4.0,
+      "scale_max": 5.0,
+      "reviewer_role": "sme_assessor"
+    }
+  },
+  {
+    "module_id": "MOD-LG-13",
+    "title": "Stateful Agentic Workflows with LangGraph & Human-in-the-Loop",
+    "domain": "genai",
+    "tracks": ["workstack_poc"],
+    "skills_covered": ["langgraph"],
+    "prerequisites": ["MOD-RAG-12"],
+    "duration_hours": 4.0,
+    "difficulty": "advanced",
+    "summary": "Build cyclic agent graphs with tool routing, bounded retries, checkpointing, and human-approval interrupts.",
+    "evaluation_template": {
+      "task_title": "Implement a stateful LangGraph RAG PoC workflow with citation verifier and fallback node",
+      "deliverable_type": "Live PoC Demo to Innovation Lead",
+      "rubric_criteria": [
+        "Bounded loop guard prevents infinite tool-call cycles",
+        "Human-in-the-loop checkpoint pauses high-risk actions",
+        "End-to-end PoC latency p95 <= 4.5s"
+      ],
+      "pass_threshold": 4.0,
+      "scale_max": 5.0,
+      "reviewer_role": "sme_assessor"
+    }
+  },
+  {
+    "module_id": "MOD-EKS-14",
+    "title": "Deploying GenAI PoCs on AWS EKS with Helm & Secrets Manager",
+    "domain": "cloud",
+    "tracks": ["workstack_poc"],
+    "skills_covered": ["aws_eks_helm"],
+    "prerequisites": ["MOD-LG-13"],
+    "duration_hours": 3.0,
+    "difficulty": "intermediate",
+    "summary": "Package Python GenAI API into multi-stage Docker + Helm chart on AWS EKS with IRSA and resource limits.",
+    "evaluation_template": {
+      "task_title": "Deploy PoC Helm chart to EKS sandbox namespace and pass security smoke check",
+      "deliverable_type": "Helm Chart + EKS Staging URL Demo",
+      "rubric_criteria": [
+        "Non-root container image under 350MB",
+        "API keys injected via AWS Secrets Manager / IRSA, zero hardcoded secrets",
+        "Healthcheck and readiness endpoints pass rolling upgrade"
+      ],
+      "pass_threshold": 4.0,
+      "scale_max": 5.0,
+      "reviewer_role": "manager"
+    }
+  }
+]

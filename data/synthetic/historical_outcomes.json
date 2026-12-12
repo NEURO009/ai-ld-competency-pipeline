@@ -1,0 +1,19 @@
+{
+  "baseline_cohort_name": "2026_Q3_verified_baseline",
+  "baseline_records": [
+    {"employee_id": "HIST-01", "track": "onboarding", "jd_skill_match_score": 0.62, "workstack_delta_score": 0.35, "weekly_available_hours": 6.0, "rubric_pass": 1, "schedule_slippage_ratio": 0.08},
+    {"employee_id": "HIST-02", "track": "onboarding", "jd_skill_match_score": 0.58, "workstack_delta_score": 0.40, "weekly_available_hours": 5.5, "rubric_pass": 1, "schedule_slippage_ratio": 0.10},
+    {"employee_id": "HIST-03", "track": "promotion", "jd_skill_match_score": 0.65, "workstack_delta_score": 0.30, "weekly_available_hours": 5.0, "rubric_pass": 1, "schedule_slippage_ratio": 0.12},
+    {"employee_id": "HIST-04", "track": "promotion", "jd_skill_match_score": 0.55, "workstack_delta_score": 0.45, "weekly_available_hours": 5.5, "rubric_pass": 1, "schedule_slippage_ratio": 0.11},
+    {"employee_id": "HIST-05", "track": "workstack_poc", "jd_skill_match_score": 0.48, "workstack_delta_score": 0.60, "weekly_available_hours": 6.0, "rubric_pass": 1, "schedule_slippage_ratio": 0.09},
+    {"employee_id": "HIST-06", "track": "onboarding", "jd_skill_match_score": 0.60, "workstack_delta_score": 0.32, "weekly_available_hours": 6.0, "rubric_pass": 0, "schedule_slippage_ratio": 0.14},
+    {"employee_id": "HIST-07", "track": "promotion", "jd_skill_match_score": 0.64, "workstack_delta_score": 0.28, "weekly_available_hours": 5.0, "rubric_pass": 1, "schedule_slippage_ratio": 0.07},
+    {"employee_id": "HIST-08", "track": "workstack_poc", "jd_skill_match_score": 0.50, "workstack_delta_score": 0.55, "weekly_available_hours": 6.5, "rubric_pass": 1, "schedule_slippage_ratio": 0.10}
+  ],
+  "simulated_drift_batch": [
+    {"employee_id": "DRIFT-01", "track": "workstack_poc", "jd_skill_match_score": 0.22, "workstack_delta_score": 0.88, "weekly_available_hours": 2.0, "rubric_pass": 0, "schedule_slippage_ratio": 0.34, "unseen_stack_terms": ["mcp_server", "cuda_tensorrt"]},
+    {"employee_id": "DRIFT-02", "track": "workstack_poc", "jd_skill_match_score": 0.25, "workstack_delta_score": 0.85, "weekly_available_hours": 1.8, "rubric_pass": 0, "schedule_slippage_ratio": 0.38, "unseen_stack_terms": ["mcp_server", "vllm"]},
+    {"employee_id": "DRIFT-03", "track": "onboarding", "jd_skill_match_score": 0.30, "workstack_delta_score": 0.78, "weekly_available_hours": 2.5, "rubric_pass": 1, "schedule_slippage_ratio": 0.29, "unseen_stack_terms": ["otel_ebpf"]},
+    {"employee_id": "DRIFT-04", "track": "promotion", "jd_skill_match_score": 0.28, "workstack_delta_score": 0.80, "weekly_available_hours": 2.2, "rubric_pass": 0, "schedule_slippage_ratio": 0.31, "unseen_stack_terms": ["vllm", "ray_serve"]}
+  ]
+}

@@ -1,0 +1,100 @@
+[
+  {
+    "jd_id": "JD-PLAT-2026-v3",
+    "jd_version": "2026.3",
+    "effective_date": "2026-09-01",
+    "status": "ACTIVE",
+    "role_title": "Senior Backend & Platform Engineer",
+    "department": "Core Commerce Platform",
+    "target_competency_bar": 0.78,
+    "role_summary": "Build resilient distributed Python and Go microservices, operate Kubernetes GitOps deployments via ArgoCD, maintain multi-region Redis rate-limiting clusters, and enforce OpenTelemetry SLO observability.",
+    "required_skills": [
+      "python",
+      "fastapi",
+      "postgresql",
+      "kubernetes",
+      "argocd",
+      "redis_cluster",
+      "opentelemetry",
+      "slo_incident_handoff"
+    ],
+    "competency_matrix": {
+      "python": 4,
+      "fastapi": 4,
+      "postgresql": 4,
+      "kubernetes": 3,
+      "argocd": 3,
+      "redis_cluster": 3,
+      "opentelemetry": 3,
+      "slo_incident_handoff": 3
+    }
+  },
+  {
+    "jd_id": "JD-STAFF-AI-2026-v2",
+    "jd_version": "2026.2",
+    "effective_date": "2026-10-15",
+    "status": "ACTIVE",
+    "role_title": "Staff AI Data Platform Engineer",
+    "department": "Enterprise AI & Data Engineering",
+    "target_competency_bar": 0.84,
+    "role_summary": "Architect low-latency offline/online feature stores preventing training-serving skew and data leakage, govern LLM evaluation pipelines, author cross-org Architecture Decision Records (ADRs), and mentor senior engineers.",
+    "required_skills": [
+      "spark",
+      "duckdb_olap",
+      "feature_store_design",
+      "skew_leakage_governance",
+      "llm_eval_ops",
+      "architecture_adr",
+      "multi_squad_leadership",
+      "dpdp_data_governance"
+    ],
+    "competency_matrix": {
+      "spark": 4,
+      "duckdb_olap": 4,
+      "feature_store_design": 5,
+      "skew_leakage_governance": 5,
+      "llm_eval_ops": 4,
+      "architecture_adr": 4,
+      "multi_squad_leadership": 4,
+      "dpdp_data_governance": 4
+    }
+  },
+  {
+    "jd_id": "JD-POC-GENAI-2026-v1",
+    "jd_version": "2026.1",
+    "effective_date": "2026-11-20",
+    "status": "ACTIVE",
+    "role_title": "GenAI RAG & Agentic Platform PoC Engineer",
+    "department": "Rapid Innovation & Cloud AI Lab",
+    "target_competency_bar": 0.76,
+    "role_summary": "Rapidly transition backend services into a production-ready Agentic RAG Proof of Concept using Python, LangGraph, hybrid pgvector+BM25 retrieval, RAGAS faithfulness evaluation, and Helm deployment on AWS EKS.",
+    "required_skills": [
+      "python",
+      "langgraph",
+      "hybrid_rag_pgvector",
+      "llm_eval_ops",
+      "aws_eks_helm",
+      "prompt_guardrails"
+    ],
+    "competency_matrix": {
+      "python": 4,
+      "langgraph": 4,
+      "hybrid_rag_pgvector": 4,
+      "llm_eval_ops": 3,
+      "aws_eks_helm": 3,
+      "prompt_guardrails": 3
+    }
+  },
+  {
+    "jd_id": "JD-OLD-2021-v0",
+    "jd_version": "2021.0",
+    "effective_date": "2021-01-15",
+    "status": "DEPRECATED",
+    "role_title": "Legacy Monolith Developer",
+    "department": "Legacy Ops",
+    "target_competency_bar": 0.60,
+    "role_summary": "Deprecated 2021 job description kept only to verify quality gate rejection of outdated JD versions.",
+    "required_skills": ["java", "soap_xml"],
+    "competency_matrix": {"java": 3, "soap_xml": 3}
+  }
+]

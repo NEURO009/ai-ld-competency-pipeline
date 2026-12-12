@@ -1,0 +1,2631 @@
+{
+  "run_id": "E2E-09ea35cb",
+  "versions": [
+    {
+      "artifact_key": "dataset",
+      "version": "2026.12.12-v1",
+      "metadata": {
+        "source": "synthetic_enterprise_v1"
+      },
+      "updated_at": "2026-12-12T11:51:36.148599+00:00"
+    },
+    {
+      "artifact_key": "feature_definitions",
+      "version": "fs-v2.1.0",
+      "metadata": {
+        "skew_guard": "shared_transforms_py"
+      },
+      "updated_at": "2026-12-12T11:51:36.148877+00:00"
+    },
+    {
+      "artifact_key": "pipeline",
+      "version": "1.2.0",
+      "metadata": {
+        "owner": "L&D AI Platform"
+      },
+      "updated_at": "2026-12-12T11:51:36.148285+00:00"
+    },
+    {
+      "artifact_key": "scoring_ruleset",
+      "version": "plan-rules-v1.4.0",
+      "metadata": {
+        "jd_versions": {
+          "JD-PLAT-2026-v3": "2026-09-01",
+          "JD-STAFF-AI-2026-v2": "2026-10-15",
+          "JD-POC-GENAI-2026-v1": "2026-11-20"
+        }
+      },
+      "updated_at": "2026-12-12T11:51:36.149162+00:00"
+    }
+  ],
+  "ingestion_summary": {
+    "run_id": "E2E-09ea35cb",
+    "retries_used": {
+      "profiles": 1,
+      "jds": 1,
+      "catalogue": 1,
+      "schedules": 1,
+      "adhoc": 1
+    },
+    "counts": {
+      "profiles_raw": 6,
+      "profiles_silver_passed": 4,
+      "profiles_quarantined": 2,
+      "jds_total": 4,
+      "catalogue_modules": 14,
+      "schedules": 5,
+      "adhoc_reconciled": 3,
+      "vector_docs_indexed": 20
+    },
+    "gate_results": [
+      {
+        "record_id": "EMP-101",
+        "category": "employee_profiles",
+        "passed": true,
+        "action": "PROMOTED_TO_SILVER",
+        "pii_findings": [],
+        "violations": [],
+        "fallback_note": null
+      },
+      {
+        "record_id": "EMP-102",
+        "category": "employee_profiles",
+        "passed": true,
+        "action": "PROMOTED_TO_SILVER",
+        "pii_findings": [],
+        "violations": [],
+        "fallback_note": null
+      },
+      {
+        "record_id": "EMP-103",
+        "category": "employee_profiles",
+        "passed": true,
+        "action": "PROMOTED_TO_SILVER",
+        "pii_findings": [],
+        "violations": [],
+        "fallback_note": null
+      },
+      {
+        "record_id": "EMP-BAD-999",
+        "category": "employee_profiles",
+        "passed": false,
+        "action": "QUARANTINED",
+        "pii_findings": [
+          "AADHAAR",
+          "COMPENSATION",
+          "EMAIL",
+          "PAN",
+          "PHONE",
+          "SENSITIVE_MEDICAL_TEXT"
+        ],
+        "violations": [
+          {
+            "rule_id": "QG-JD-004",
+            "severity": "BLOCKING",
+            "field": "target_jd_id",
+            "message": "Outdated/DEPRECATED JD 'JD-OLD-2021-v0' (effective 2021-01-15)."
+          },
+          {
+            "rule_id": "QG-JD-005",
+            "severity": "BLOCKING",
+            "field": "jd_version",
+            "message": "Missing or mismatched jd_version '' (expected '2021.0')."
+          },
+          {
+            "rule_id": "QG-CONFLICT-008",
+            "severity": "BLOCKING",
+            "field": "feedback_signals",
+            "message": "Sharp feedback conflict in 'contradictory_review': rating=4.9/5.0 contradicts severe negative narrative."
+          },
+          {
+            "rule_id": "QG-PII-009",
+            "severity": "BLOCKING",
+            "field": "resume_summary/feedback",
+            "message": "High-risk unredacted PII detected in raw payload: ['AADHAAR', 'COMPENSATION', 'EMAIL', 'PAN', 'PHONE']. Routed to quarantine after masking."
+          }
+        ],
+        "fallback_note": "Record isolated from feature pipeline & plan engine. Fallback: Emit safe L&D partner review ticket; do NOT generate automated competency score."
+      },
+      {
+        "record_id": "EMP-BAD-998",
+        "category": "employee_profiles",
+        "passed": false,
+        "action": "QUARANTINED",
+        "pii_findings": [],
+        "violations": [
+          {
+            "rule_id": "QG-DPDP-002",
+            "severity": "BLOCKING",
+            "field": "consent_dpdp_granted",
+            "message": "Missing explicit DPDP consent or purpose limitation metadata."
+          },
+          {
+            "rule_id": "QG-JD-003",
+            "severity": "BLOCKING",
+            "field": "target_jd_id",
+            "message": "Missing or unknown target_jd_id ''."
+          },
+          {
+            "rule_id": "QG-SCH-006",
+            "severity": "BLOCKING",
+            "field": "schedule_feed_id",
+            "message": "Missing or unlinked schedule feed ''."
+          }
+        ],
+        "fallback_note": "Record isolated from feature pipeline & plan engine. Fallback: Emit safe L&D partner review ticket; do NOT generate automated competency score."
+      },
+      {
+        "record_id": "EMP-LEAK-901",
+        "category": "employee_profiles",
+        "passed": true,
+        "action": "PROMOTED_TO_SILVER",
+        "pii_findings": [],
+        "violations": [],
+        "fallback_note": null
+      }
+    ]
+  },
+  "quarantined_records": [
+    {
+      "employee_id": "EMP-BAD-999",
+      "display_name": "Test Quarantine Record (PII + Stale JD + Conflict)",
+      "track": "onboarding",
+      "gate_result": {
+        "record_id": "EMP-BAD-999",
+        "category": "employee_profiles",
+        "passed": false,
+        "action": "QUARANTINED",
+        "pii_findings": [
+          "AADHAAR",
+          "COMPENSATION",
+          "EMAIL",
+          "PAN",
+          "PHONE",
+          "SENSITIVE_MEDICAL_TEXT"
+        ],
+        "violations": [
+          {
+            "rule_id": "QG-JD-004",
+            "severity": "BLOCKING",
+            "field": "target_jd_id",
+            "message": "Outdated/DEPRECATED JD 'JD-OLD-2021-v0' (effective 2021-01-15)."
+          },
+          {
+            "rule_id": "QG-JD-005",
+            "severity": "BLOCKING",
+            "field": "jd_version",
+            "message": "Missing or mismatched jd_version '' (expected '2021.0')."
+          },
+          {
+            "rule_id": "QG-CONFLICT-008",
+            "severity": "BLOCKING",
+            "field": "feedback_signals",
+            "message": "Sharp feedback conflict in 'contradictory_review': rating=4.9/5.0 contradicts severe negative narrative."
+          },
+          {
+            "rule_id": "QG-PII-009",
+            "severity": "BLOCKING",
+            "field": "resume_summary/feedback",
+            "message": "High-risk unredacted PII detected in raw payload: ['AADHAAR', 'COMPENSATION', 'EMAIL', 'PAN', 'PHONE']. Routed to quarantine after masking."
+          }
+        ],
+        "fallback_note": "Record isolated from feature pipeline & plan engine. Fallback: Emit safe L&D partner review ticket; do NOT generate automated competency score."
+      }
+    },
+    {
+      "employee_id": "EMP-BAD-998",
+      "display_name": "Test Quarantine Record (Missing Schedule Feed & Target Role)",
+      "track": "promotion",
+      "gate_result": {
+        "record_id": "EMP-BAD-998",
+        "category": "employee_profiles",
+        "passed": false,
+        "action": "QUARANTINED",
+        "pii_findings": [],
+        "violations": [
+          {
+            "rule_id": "QG-DPDP-002",
+            "severity": "BLOCKING",
+            "field": "consent_dpdp_granted",
+            "message": "Missing explicit DPDP consent or purpose limitation metadata."
+          },
+          {
+            "rule_id": "QG-JD-003",
+            "severity": "BLOCKING",
+            "field": "target_jd_id",
+            "message": "Missing or unknown target_jd_id ''."
+          },
+          {
+            "rule_id": "QG-SCH-006",
+            "severity": "BLOCKING",
+            "field": "schedule_feed_id",
+            "message": "Missing or unlinked schedule feed ''."
+          }
+        ],
+        "fallback_note": "Record isolated from feature pipeline & plan engine. Fallback: Emit safe L&D partner review ticket; do NOT generate automated competency score."
+      }
+    }
+  ],
+  "adhoc_reconciled": [
+    {
+      "reconciled_id": "REC-ADHOC-W1-101",
+      "doc_id": "ADHOC-W1-101",
+      "employee_id": "EMP-101",
+      "doc_type": "week1_unsaid_notes",
+      "target_jd_id": "JD-PLAT-2026-v3",
+      "confirmed_jd_skills": [
+        "argocd",
+        "redis_cluster",
+        "opentelemetry",
+        "slo_incident_handoff"
+      ],
+      "unsaid_or_poc_delta_skills": [],
+      "all_implied_skills": [
+        "argocd",
+        "redis_cluster",
+        "opentelemetry",
+        "slo_incident_handoff"
+      ],
+      "legacy_quirks": [
+        "Redis 6 Lua script fails without {tenant_id} hash tag"
+      ],
+      "undocumented_handoffs": [
+        "Tue/Thu ArgoCD canary freeze checklist",
+        "Grafana burn-rate SLO + PagerDuty link in PR"
+      ],
+      "urgency": "high",
+      "parsed_clauses": [
+        "Week-1 Unsaid Expectations:",
+        "Undocumented team handoff: Tuesday/Thursday GitOps canary promotions in ArgoCD require manual freeze checklist verification before 4 PM IST.",
+        "Legacy tool quirk: Legacy Redis 6 rate-limiter Lua script runs KEYS tenant:* and crashes under Redis Cluster unless hash-tagged with {tenant_id}.",
+        "Informal stakeholder expectation: Staff SRE expects every checkout PR to include an OpenTelemetry trace link, Grafana SLO burn-rate panel, and PagerDuty runbook URL."
+      ],
+      "provenance": {
+        "bronze_id": "BRZ-ADHO-825cbf27cc8d",
+        "source_system": "slack_huddle_notes",
+        "author_role": "manager",
+        "timestamp": "2026-12-11T17:30:00Z",
+        "title": "Week-1 Check-in & Informal SRE KT Transcript (Aarav Mehta)"
+      }
+    },
+    {
+      "reconciled_id": "REC-ADHOC-KT-102",
+      "doc_id": "ADHOC-KT-102",
+      "employee_id": "EMP-102",
+      "doc_type": "kt_meeting_transcript",
+      "target_jd_id": "JD-STAFF-AI-2026-v2",
+      "confirmed_jd_skills": [
+        "feature_store_design",
+        "skew_leakage_governance",
+        "architecture_adr",
+        "llm_eval_ops"
+      ],
+      "unsaid_or_poc_delta_skills": [
+        "redis_cluster"
+      ],
+      "all_implied_skills": [
+        "redis_cluster",
+        "feature_store_design",
+        "skew_leakage_governance",
+        "architecture_adr",
+        "llm_eval_ops"
+      ],
+      "legacy_quirks": [
+        "Existing batch ETL lacks point-in-time feature timestamp enforcement"
+      ],
+      "undocumented_handoffs": [
+        "Bi-weekly Staff Architecture Review Board ADR defense"
+      ],
+      "urgency": "medium",
+      "parsed_clauses": [
+        "KT & Calibration Note: Priya has strong DuckDB and Spark fundamentals, but Staff bar requires formal ADR authorship covering offline/online feature store skew and point-in-time leakage prevention, plus hands-on LLM evaluation ops readiness for Q1 AI platform rollout."
+      ],
+      "provenance": {
+        "bronze_id": "BRZ-ADHO-c8382b6d232f",
+        "source_system": "confluence_meeting_notes",
+        "author_role": "manager",
+        "timestamp": "2026-12-10T15:00:00Z",
+        "title": "Staff Promotion Calibration & Architecture Shadowing Notes (Priya Nair)"
+      }
+    },
+    {
+      "reconciled_id": "REC-ADHOC-POC-103",
+      "doc_id": "ADHOC-POC-103",
+      "employee_id": "EMP-103",
+      "doc_type": "poc_assignment_brief",
+      "target_jd_id": "JD-POC-GENAI-2026-v1",
+      "confirmed_jd_skills": [
+        "llm_eval_ops",
+        "python",
+        "langgraph",
+        "hybrid_rag_pgvector",
+        "aws_eks_helm"
+      ],
+      "unsaid_or_poc_delta_skills": [
+        "redis_cluster"
+      ],
+      "all_implied_skills": [
+        "redis_cluster",
+        "llm_eval_ops",
+        "python",
+        "langgraph",
+        "hybrid_rag_pgvector",
+        "aws_eks_helm"
+      ],
+      "legacy_quirks": [
+        "Current Spring Boot service runs on Jenkins VMs; EKS uses IRSA + Secrets Manager"
+      ],
+      "undocumented_handoffs": [
+        "Security sandbox review 48h prior to Exec PoC Demo"
+      ],
+      "urgency": "critical",
+      "parsed_clauses": [
+        "PoC Assignment Brief: Rohan (Java/Spring Boot) is seconded for 3 weeks to deliver an Agentic RAG PoC on AWS EKS.",
+        "Target stack: Python 3.12 async FastAPI, LangGraph stateful agent loop, pgvector + BM25 hybrid retrieval, faithfulness evaluation >= 0.88, deployed via Helm chart on EKS sandbox before executive demo on 2027-01-02."
+      ],
+      "provenance": {
+        "bronze_id": "BRZ-ADHO-42f8fabeea33",
+        "source_system": "jira_poc_intake",
+        "author_role": "manager",
+        "timestamp": "2026-12-11T11:00:00Z",
+        "title": "21-Day Executive GenAI Customer Support Agentic RAG PoC Brief"
+      }
+    }
+  ],
+  "features": {
+    "EMP-101": {
+      "employee_id": "EMP-101",
+      "track": "onboarding",
+      "as_of_timestamp": "2026-12-12T09:00:00Z",
+      "feature_def_version": "fs-v2.1.0",
+      "jd_skill_match_score": 0.5,
+      "semantic_resume_jd_sim": 0.0821,
+      "feedback_strength_score": 0.82,
+      "improvement_severity_score": 0.65,
+      "week1_unsaid_delta_score": 1.0,
+      "promotion_readiness_gap": 0.152,
+      "workstack_delta_score": 0.5,
+      "ramp_up_urgency_index": 0.75,
+      "weekly_available_hours": 5.92,
+      "high_load_window_ratio": 0.1667,
+      "days_to_target_milestone": 30,
+      "shift_adjusted_bandwidth_norm": 0.74,
+      "missing_critical_skills": [
+        "argocd",
+        "opentelemetry",
+        "redis_cluster",
+        "slo_incident_handoff"
+      ],
+      "leakage_blocked_count": 0,
+      "leakage_blocked_sources": []
+    },
+    "EMP-102": {
+      "employee_id": "EMP-102",
+      "track": "promotion",
+      "as_of_timestamp": "2026-12-12T09:00:00Z",
+      "feature_def_version": "fs-v2.1.0",
+      "jd_skill_match_score": 0.375,
+      "semantic_resume_jd_sim": 0.086,
+      "feedback_strength_score": 0.89,
+      "improvement_severity_score": 0.8,
+      "week1_unsaid_delta_score": 0.0,
+      "promotion_readiness_gap": 0.259,
+      "workstack_delta_score": 0.6667,
+      "ramp_up_urgency_index": 0.4423,
+      "weekly_available_hours": 5.04,
+      "high_load_window_ratio": 0.125,
+      "days_to_target_milestone": 65,
+      "shift_adjusted_bandwidth_norm": 0.63,
+      "missing_critical_skills": [
+        "architecture_adr",
+        "feature_store_design",
+        "llm_eval_ops",
+        "multi_squad_leadership",
+        "redis_cluster",
+        "skew_leakage_governance"
+      ],
+      "leakage_blocked_count": 0,
+      "leakage_blocked_sources": []
+    },
+    "EMP-103": {
+      "employee_id": "EMP-103",
+      "track": "workstack_poc",
+      "as_of_timestamp": "2026-12-12T09:00:00Z",
+      "feature_def_version": "fs-v2.1.0",
+      "jd_skill_match_score": 0.1667,
+      "semantic_resume_jd_sim": 0.0773,
+      "feedback_strength_score": 0.88,
+      "improvement_severity_score": 0.8,
+      "week1_unsaid_delta_score": 0.0,
+      "promotion_readiness_gap": 0.308,
+      "workstack_delta_score": 0.8571,
+      "ramp_up_urgency_index": 1.0,
+      "weekly_available_hours": 6.0,
+      "high_load_window_ratio": 0.0,
+      "days_to_target_milestone": 21,
+      "shift_adjusted_bandwidth_norm": 0.75,
+      "missing_critical_skills": [
+        "aws_eks_helm",
+        "hybrid_rag_pgvector",
+        "langgraph",
+        "llm_eval_ops",
+        "python",
+        "redis_cluster"
+      ],
+      "leakage_blocked_count": 0,
+      "leakage_blocked_sources": []
+    },
+    "EMP-LEAK-901": {
+      "employee_id": "EMP-LEAK-901",
+      "track": "promotion",
+      "as_of_timestamp": "2026-12-12T09:00:00Z",
+      "feature_def_version": "fs-v2.1.0",
+      "jd_skill_match_score": 0.25,
+      "semantic_resume_jd_sim": 0.027,
+      "feedback_strength_score": 0.82,
+      "improvement_severity_score": 0.15,
+      "week1_unsaid_delta_score": 0.0,
+      "promotion_readiness_gap": 0.362,
+      "workstack_delta_score": 0.75,
+      "ramp_up_urgency_index": 0.767,
+      "weekly_available_hours": 6.0,
+      "high_load_window_ratio": 0.0,
+      "days_to_target_milestone": 44,
+      "shift_adjusted_bandwidth_norm": 0.75,
+      "missing_critical_skills": [
+        "architecture_adr",
+        "dpdp_data_governance",
+        "feature_store_design",
+        "llm_eval_ops",
+        "multi_squad_leadership",
+        "skew_leakage_governance"
+      ],
+      "leakage_blocked_count": 1,
+      "leakage_blocked_sources": [
+        "FUTURE_POST_TRAINING_OUTCOME"
+      ]
+    }
+  },
+  "parity_checks": {
+    "EMP-101": {
+      "employee_id": "EMP-101",
+      "parity_ok": true,
+      "max_abs_diff": 0.0,
+      "feature_diffs": {
+        "jd_skill_match_score": 0.0,
+        "semantic_resume_jd_sim": 0.0,
+        "feedback_strength_score": 0.0,
+        "improvement_severity_score": 0.0,
+        "week1_unsaid_delta_score": 0.0,
+        "promotion_readiness_gap": 0.0,
+        "workstack_delta_score": 0.0,
+        "ramp_up_urgency_index": 0.0,
+        "weekly_available_hours": 0.0,
+        "high_load_window_ratio": 0.0,
+        "days_to_target_milestone": 0.0,
+        "shift_adjusted_bandwidth_norm": 0.0
+      }
+    },
+    "EMP-102": {
+      "employee_id": "EMP-102",
+      "parity_ok": true,
+      "max_abs_diff": 0.0,
+      "feature_diffs": {
+        "jd_skill_match_score": 0.0,
+        "semantic_resume_jd_sim": 0.0,
+        "feedback_strength_score": 0.0,
+        "improvement_severity_score": 0.0,
+        "week1_unsaid_delta_score": 0.0,
+        "promotion_readiness_gap": 0.0,
+        "workstack_delta_score": 0.0,
+        "ramp_up_urgency_index": 0.0,
+        "weekly_available_hours": 0.0,
+        "high_load_window_ratio": 0.0,
+        "days_to_target_milestone": 0.0,
+        "shift_adjusted_bandwidth_norm": 0.0
+      }
+    },
+    "EMP-103": {
+      "employee_id": "EMP-103",
+      "parity_ok": true,
+      "max_abs_diff": 0.0,
+      "feature_diffs": {
+        "jd_skill_match_score": 0.0,
+        "semantic_resume_jd_sim": 0.0,
+        "feedback_strength_score": 0.0,
+        "improvement_severity_score": 0.0,
+        "week1_unsaid_delta_score": 0.0,
+        "promotion_readiness_gap": 0.0,
+        "workstack_delta_score": 0.0,
+        "ramp_up_urgency_index": 0.0,
+        "weekly_available_hours": 0.0,
+        "high_load_window_ratio": 0.0,
+        "days_to_target_milestone": 0.0,
+        "shift_adjusted_bandwidth_norm": 0.0
+      }
+    },
+    "EMP-LEAK-901": {
+      "employee_id": "EMP-LEAK-901",
+      "parity_ok": true,
+      "max_abs_diff": 0.0,
+      "feature_diffs": {
+        "jd_skill_match_score": 0.0,
+        "semantic_resume_jd_sim": 0.0,
+        "feedback_strength_score": 0.0,
+        "improvement_severity_score": 0.0,
+        "week1_unsaid_delta_score": 0.0,
+        "promotion_readiness_gap": 0.0,
+        "workstack_delta_score": 0.0,
+        "ramp_up_urgency_index": 0.0,
+        "weekly_available_hours": 0.0,
+        "high_load_window_ratio": 0.0,
+        "days_to_target_milestone": 0.0,
+        "shift_adjusted_bandwidth_norm": 0.0
+      }
+    }
+  },
+  "fairness_checks": {
+    "EMP-101": {
+      "employee_id": "EMP-101",
+      "fairness_invariant": true,
+      "fitment_deltas_under_night_shift_and_10d_leave": {
+        "jd_skill_match_score": 0.0,
+        "semantic_resume_jd_sim": 0.0,
+        "feedback_strength_score": 0.0,
+        "improvement_severity_score": 0.0,
+        "week1_unsaid_delta_score": 0.0,
+        "promotion_readiness_gap": 0.0,
+        "workstack_delta_score": 0.0
+      },
+      "schedule_bandwidth_orig": 5.92,
+      "schedule_bandwidth_counterfactual": 4.92
+    },
+    "EMP-102": {
+      "employee_id": "EMP-102",
+      "fairness_invariant": true,
+      "fitment_deltas_under_night_shift_and_10d_leave": {
+        "jd_skill_match_score": 0.0,
+        "semantic_resume_jd_sim": 0.0,
+        "feedback_strength_score": 0.0,
+        "improvement_severity_score": 0.0,
+        "week1_unsaid_delta_score": 0.0,
+        "promotion_readiness_gap": 0.0,
+        "workstack_delta_score": 0.0
+      },
+      "schedule_bandwidth_orig": 5.04,
+      "schedule_bandwidth_counterfactual": 4.4
+    },
+    "EMP-103": {
+      "employee_id": "EMP-103",
+      "fairness_invariant": true,
+      "fitment_deltas_under_night_shift_and_10d_leave": {
+        "jd_skill_match_score": 0.0,
+        "semantic_resume_jd_sim": 0.0,
+        "feedback_strength_score": 0.0,
+        "improvement_severity_score": 0.0,
+        "week1_unsaid_delta_score": 0.0,
+        "promotion_readiness_gap": 0.0,
+        "workstack_delta_score": 0.0
+      },
+      "schedule_bandwidth_orig": 6.0,
+      "schedule_bandwidth_counterfactual": 5.0
+    },
+    "EMP-LEAK-901": {
+      "employee_id": "EMP-LEAK-901",
+      "fairness_invariant": true,
+      "fitment_deltas_under_night_shift_and_10d_leave": {
+        "jd_skill_match_score": 0.0,
+        "semantic_resume_jd_sim": 0.0,
+        "feedback_strength_score": 0.0,
+        "improvement_severity_score": 0.0,
+        "week1_unsaid_delta_score": 0.0,
+        "promotion_readiness_gap": 0.0,
+        "workstack_delta_score": 0.0
+      },
+      "schedule_bandwidth_orig": 6.0,
+      "schedule_bandwidth_counterfactual": 5.0
+    }
+  },
+  "olap_fairness_parity": [
+    {
+      "shift_type": "general_day",
+      "leave_cohort": "no_leave",
+      "employee_count": 3,
+      "avg_jd_match": 0.306,
+      "avg_promo_gap": 0.274,
+      "avg_weekly_hours": 5.97
+    },
+    {
+      "shift_type": "rotational_evening",
+      "leave_cohort": "has_leave",
+      "employee_count": 1,
+      "avg_jd_match": 0.375,
+      "avg_promo_gap": 0.259,
+      "avg_weekly_hours": 5.04
+    }
+  ],
+  "olap_track_summary": [
+    {
+      "track": "onboarding",
+      "plan_versions": 2,
+      "latest_version": 2,
+      "avg_modules": 5.0,
+      "avg_hours": 14.0
+    },
+    {
+      "track": "promotion",
+      "plan_versions": 3,
+      "latest_version": 2,
+      "avg_modules": 4.3,
+      "avg_hours": 14.3
+    },
+    {
+      "track": "workstack_poc",
+      "plan_versions": 2,
+      "latest_version": 2,
+      "avg_modules": 5.0,
+      "avg_hours": 16.5
+    }
+  ],
+  "plans_v1": {
+    "EMP-101": {
+      "plan_id": "PLAN-EMP-101",
+      "plan_version": 1,
+      "employee_id": "EMP-101",
+      "display_name": "Aarav Mehta",
+      "track": "onboarding",
+      "target_jd_id": "JD-PLAT-2026-v3",
+      "dataset_version": "2026.12.12-v1",
+      "feature_def_version": "fs-v2.1.0",
+      "ruleset_version": "plan-rules-v1.4.0",
+      "generated_at": "2026-12-12T11:51:36.274975+00:00",
+      "human_approval_required": true,
+      "human_approval_status": "DRAFT_AWAITING_MANAGER_AND_LD_APPROVAL",
+      "must_not_do_guardrail": "AI-generated recommendation only. Never auto-approves promotions or fails probation.",
+      "feature_snapshot": {
+        "employee_id": "EMP-101",
+        "track": "onboarding",
+        "as_of_timestamp": "2026-12-12T09:00:00Z",
+        "feature_def_version": "fs-v2.1.0",
+        "jd_skill_match_score": 0.5,
+        "semantic_resume_jd_sim": 0.0821,
+        "feedback_strength_score": 0.82,
+        "improvement_severity_score": 0.65,
+        "week1_unsaid_delta_score": 1.0,
+        "promotion_readiness_gap": 0.152,
+        "workstack_delta_score": 0.5,
+        "ramp_up_urgency_index": 0.75,
+        "weekly_available_hours": 5.92,
+        "high_load_window_ratio": 0.1667,
+        "days_to_target_milestone": 30,
+        "shift_adjusted_bandwidth_norm": 0.74,
+        "missing_critical_skills": [
+          "argocd",
+          "opentelemetry",
+          "redis_cluster",
+          "slo_incident_handoff"
+        ],
+        "leakage_blocked_count": 0,
+        "leakage_blocked_sources": []
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "module_id": "MOD-OTEL-04",
+          "title": "OpenTelemetry Distributed Tracing & Grafana Burn-Rate SLOs",
+          "skills_addressed": [
+            "opentelemetry",
+            "slo_incident_handoff"
+          ],
+          "prerequisites": [],
+          "duration_hours": 3.0,
+          "assigned_week": 1,
+          "start_date": "2026-12-14",
+          "end_date": "2026-12-18",
+          "checkpoint_date": "2026-12-19",
+          "rationale": "Closes missing skill(s) ['opentelemetry', 'slo_incident_handoff'] [Reconciled week1_unsaid_notes (ADHOC-W1-101) & JD-PLAT-2026-v3]; hybrid retrieval score=0.45.",
+          "evaluation_criteria": {
+            "task_title": "Instrument checkout endpoint with OTel and link PagerDuty SLO burn-rate dashboard",
+            "deliverable_type": "Dashboard + Trace Walkthrough",
+            "rubric_criteria": [
+              "Trace context propagated across HTTP and Redis calls",
+              "Fast-burn (2% in 1h) and slow-burn (5% in 6h) alerts configured",
+              "On-call escalation runbook linked in PR template"
+            ],
+            "pass_threshold": 4.0,
+            "scale_max": 5.0,
+            "reviewer_role": "manager"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        },
+        {
+          "order_index": 2,
+          "module_id": "MOD-K8S-01",
+          "title": "Kubernetes Production Patterns & Pod Lifecycle",
+          "skills_addressed": [
+            "kubernetes"
+          ],
+          "prerequisites": [],
+          "duration_hours": 3.0,
+          "assigned_week": 1,
+          "start_date": "2026-12-14",
+          "end_date": "2026-12-18",
+          "checkpoint_date": "2026-12-19",
+          "rationale": "Mandatory prerequisite for MOD-ARGO-02.",
+          "evaluation_criteria": {
+            "task_title": "Harden a multi-replica FastAPI Deployment manifest with HPA and PDB",
+            "deliverable_type": "Hands-on Lab + PR Review",
+            "rubric_criteria": [
+              "Liveness & readiness probes correctly isolated",
+              "PodDisruptionBudget prevents zero-availability during node drain",
+              "Zero privilege escalation in SecurityContext"
+            ],
+            "pass_threshold": 4.0,
+            "scale_max": 5.0,
+            "reviewer_role": "sme_assessor"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        },
+        {
+          "order_index": 3,
+          "module_id": "MOD-REDIS-03",
+          "title": "Redis Cluster Hash-Tags & Safe Lua Rate Limiting",
+          "skills_addressed": [
+            "redis_cluster"
+          ],
+          "prerequisites": [
+            "MOD-K8S-01"
+          ],
+          "duration_hours": 2.5,
+          "assigned_week": 2,
+          "start_date": "2026-12-21",
+          "end_date": "2026-12-25",
+          "checkpoint_date": "2026-12-26",
+          "rationale": "Closes missing skill(s) ['redis_cluster'] [Reconciled week1_unsaid_notes (ADHOC-W1-101) & JD-PLAT-2026-v3]; hybrid retrieval score=0.49.",
+          "evaluation_criteria": {
+            "task_title": "Refactor legacy Redis Lua rate-limiter for 6-node Redis Cluster without CROSSSLOT errors",
+            "deliverable_type": "Code PR + Load Test Report",
+            "rubric_criteria": [
+              "Eliminates O(N) KEYS command completely",
+              "All keys share {tenant_id} hash slot",
+              "p99 latency stays under 3ms at 5k RPS"
+            ],
+            "pass_threshold": 4.2,
+            "scale_max": 5.0,
+            "reviewer_role": "sme_assessor"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        },
+        {
+          "order_index": 4,
+          "module_id": "MOD-ARGO-02",
+          "title": "ArgoCD GitOps Canary Promotion & Release Freeze Runbook",
+          "skills_addressed": [
+            "argocd"
+          ],
+          "prerequisites": [
+            "MOD-K8S-01"
+          ],
+          "duration_hours": 3.5,
+          "assigned_week": 2,
+          "start_date": "2026-12-21",
+          "end_date": "2026-12-25",
+          "checkpoint_date": "2026-12-26",
+          "rationale": "Closes missing skill(s) ['argocd'] [Reconciled week1_unsaid_notes (ADHOC-W1-101) & JD-PLAT-2026-v3]; hybrid retrieval score=0.41.",
+          "evaluation_criteria": {
+            "task_title": "Execute staged ArgoCD canary promotion and simulated rollback in staging",
+            "deliverable_type": "Live Staging Demo + Runbook Check",
+            "rubric_criteria": [
+              "Canary analysis template halts rollout on >1% 5xx spike",
+              "Rollback completed within 3 minutes with clean Git revert",
+              "Tuesday/Thursday freeze checklist signed off"
+            ],
+            "pass_threshold": 4.0,
+            "scale_max": 5.0,
+            "reviewer_role": "sme_assessor"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        },
+        {
+          "order_index": 5,
+          "module_id": "MOD-SRE-05",
+          "title": "Team Incident Handoff, Release Freeze & SRE Escalation Protocols",
+          "skills_addressed": [
+            "slo_incident_handoff"
+          ],
+          "prerequisites": [
+            "MOD-OTEL-04"
+          ],
+          "duration_hours": 2.0,
+          "assigned_week": 3,
+          "start_date": "2026-12-28",
+          "end_date": "2027-01-01",
+          "checkpoint_date": "2027-01-02",
+          "rationale": "Closes missing skill(s) ['slo_incident_handoff'] [Reconciled week1_unsaid_notes (ADHOC-W1-101) & JD-PLAT-2026-v3]; hybrid retrieval score=0.28.",
+          "evaluation_criteria": {
+            "task_title": "Shadow one on-call handoff and produce a blameless game-day incident drill note",
+            "deliverable_type": "Game-Day Drill Sign-Off",
+            "rubric_criteria": [
+              "Accurate timeline reconstruction from OTel trace IDs",
+              "Clear severity classification and rollback decision tree",
+              "Stakeholder communication summary meets SRE template"
+            ],
+            "pass_threshold": 4.0,
+            "scale_max": 5.0,
+            "reviewer_role": "manager"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        }
+      ],
+      "timeline_diff": null
+    },
+    "EMP-102": {
+      "plan_id": "PLAN-EMP-102",
+      "plan_version": 1,
+      "employee_id": "EMP-102",
+      "display_name": "Priya Nair",
+      "track": "promotion",
+      "target_jd_id": "JD-STAFF-AI-2026-v2",
+      "dataset_version": "2026.12.12-v1",
+      "feature_def_version": "fs-v2.1.0",
+      "ruleset_version": "plan-rules-v1.4.0",
+      "generated_at": "2026-12-12T11:51:36.284660+00:00",
+      "human_approval_required": true,
+      "human_approval_status": "DRAFT_AWAITING_MANAGER_AND_LD_APPROVAL",
+      "must_not_do_guardrail": "AI-generated recommendation only. Never auto-approves promotions or fails probation.",
+      "feature_snapshot": {
+        "employee_id": "EMP-102",
+        "track": "promotion",
+        "as_of_timestamp": "2026-12-12T09:00:00Z",
+        "feature_def_version": "fs-v2.1.0",
+        "jd_skill_match_score": 0.375,
+        "semantic_resume_jd_sim": 0.086,
+        "feedback_strength_score": 0.89,
+        "improvement_severity_score": 0.8,
+        "week1_unsaid_delta_score": 0.0,
+        "promotion_readiness_gap": 0.259,
+        "workstack_delta_score": 0.6667,
+        "ramp_up_urgency_index": 0.4423,
+        "weekly_available_hours": 5.04,
+        "high_load_window_ratio": 0.125,
+        "days_to_target_milestone": 65,
+        "shift_adjusted_bandwidth_norm": 0.63,
+        "missing_critical_skills": [
+          "architecture_adr",
+          "feature_store_design",
+          "llm_eval_ops",
+          "multi_squad_leadership",
+          "redis_cluster",
+          "skew_leakage_governance"
+        ],
+        "leakage_blocked_count": 0,
+        "leakage_blocked_sources": []
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "module_id": "MOD-FS-06",
+          "title": "Unified Offline/Online Feature Store Architecture",
+          "skills_addressed": [
+            "feature_store_design",
+            "duckdb_olap"
+          ],
+          "prerequisites": [],
+          "duration_hours": 4.0,
+          "assigned_week": 1,
+          "start_date": "2026-12-14",
+          "end_date": "2026-12-18",
+          "checkpoint_date": "2026-12-19",
+          "rationale": "Closes missing skill(s) ['feature_store_design'] [Reconciled kt_meeting_transcript (ADHOC-KT-102) & JD-STAFF-AI-2026-v2]; hybrid retrieval score=0.48.",
+          "evaluation_criteria": {
+            "task_title": "Build a point-in-time unified feature store module serving batch and real-time APIs",
+            "deliverable_type": "Architecture Spec + Working Prototype",
+            "rubric_criteria": [
+              "Offline and online feature vectors match within 1e-6 tolerance",
+              "Feature registry documents formula, owner, and SLA",
+              "Serving p95 latency under 15ms"
+            ],
+            "pass_threshold": 4.2,
+            "scale_max": 5.0,
+            "reviewer_role": "sme_assessor"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        },
+        {
+          "order_index": 2,
+          "module_id": "MOD-ADR-10",
+          "title": "Staff Engineering: Writing High-Impact ADRs & Cross-Squad Alignment",
+          "skills_addressed": [
+            "architecture_adr",
+            "multi_squad_leadership"
+          ],
+          "prerequisites": [
+            "MOD-FS-06"
+          ],
+          "duration_hours": 3.0,
+          "assigned_week": 1,
+          "start_date": "2026-12-14",
+          "end_date": "2026-12-18",
+          "checkpoint_date": "2026-12-19",
+          "rationale": "Closes missing skill(s) ['architecture_adr', 'multi_squad_leadership'] [Reconciled kt_meeting_transcript (ADHOC-KT-102) & JD-STAFF-AI-2026-v2]; hybrid retrieval score=0.28.",
+          "evaluation_criteria": {
+            "task_title": "Author and defend an Architecture Decision Record (ADR) before the Staff Review Board",
+            "deliverable_type": "ADR Document + 20-min Architecture Defense",
+            "rubric_criteria": [
+              "Quantifies latency, cost, and operational trade-offs across 3 options",
+              "Defines explicit must-not-do guardrails and rollback plan",
+              "Incorporates feedback from Security, SRE, and Product stakeholders"
+            ],
+            "pass_threshold": 4.2,
+            "scale_max": 5.0,
+            "reviewer_role": "manager"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        },
+        {
+          "order_index": 3,
+          "module_id": "MOD-SKEW-07",
+          "title": "Preventing Training-Serving Skew & Temporal Data Leakage",
+          "skills_addressed": [
+            "skew_leakage_governance"
+          ],
+          "prerequisites": [
+            "MOD-FS-06"
+          ],
+          "duration_hours": 3.5,
+          "assigned_week": 2,
+          "start_date": "2026-12-21",
+          "end_date": "2026-12-25",
+          "checkpoint_date": "2026-12-26",
+          "rationale": "Closes missing skill(s) ['skew_leakage_governance'] [Reconciled kt_meeting_transcript (ADHOC-KT-102) & JD-STAFF-AI-2026-v2]; hybrid retrieval score=0.33.",
+          "evaluation_criteria": {
+            "task_title": "Audit a leaking ML feature pipeline, add temporal guards, and prove zero skew in CI",
+            "deliverable_type": "Leakage Audit Report + Pytest Suite",
+            "rubric_criteria": [
+              "Detects and blocks post-cutoff label leakage automatically",
+              "Single transform artifact shared between training and serving",
+              "Fairness parity check passes across protected shift/leave cohorts"
+            ],
+            "pass_threshold": 4.3,
+            "scale_max": 5.0,
+            "reviewer_role": "sme_assessor"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        },
+        {
+          "order_index": 4,
+          "module_id": "MOD-LLMEVAL-09",
+          "title": "LLM & RAG Evaluation Ops: Faithfulness, Drift & Guardrails",
+          "skills_addressed": [
+            "llm_eval_ops",
+            "prompt_guardrails"
+          ],
+          "prerequisites": [],
+          "duration_hours": 3.0,
+          "assigned_week": 3,
+          "start_date": "2026-12-28",
+          "end_date": "2027-01-01",
+          "checkpoint_date": "2027-01-02",
+          "rationale": "Closes missing skill(s) ['llm_eval_ops'] [Reconciled kt_meeting_transcript (ADHOC-KT-102) & JD-STAFF-AI-2026-v2]; hybrid retrieval score=0.24.",
+          "evaluation_criteria": {
+            "task_title": "Create a 50-query golden evaluation suite with automated faithfulness & guardrail gates",
+            "deliverable_type": "Eval Harness Repo + Benchmark Dashboard",
+            "rubric_criteria": [
+              "Faithfulness >= 0.88 and Context Recall >= 0.85 on golden set",
+              "Prompt injection test cases blocked 100%",
+              "Latency and token cost logged per eval run"
+            ],
+            "pass_threshold": 4.0,
+            "scale_max": 5.0,
+            "reviewer_role": "sme_assessor"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        }
+      ],
+      "timeline_diff": null
+    },
+    "EMP-103": {
+      "plan_id": "PLAN-EMP-103",
+      "plan_version": 1,
+      "employee_id": "EMP-103",
+      "display_name": "Rohan Kulkarni",
+      "track": "workstack_poc",
+      "target_jd_id": "JD-POC-GENAI-2026-v1",
+      "dataset_version": "2026.12.12-v1",
+      "feature_def_version": "fs-v2.1.0",
+      "ruleset_version": "plan-rules-v1.4.0",
+      "generated_at": "2026-12-12T11:51:36.293968+00:00",
+      "human_approval_required": true,
+      "human_approval_status": "DRAFT_AWAITING_MANAGER_AND_LD_APPROVAL",
+      "must_not_do_guardrail": "AI-generated recommendation only. Never auto-approves promotions or fails probation.",
+      "feature_snapshot": {
+        "employee_id": "EMP-103",
+        "track": "workstack_poc",
+        "as_of_timestamp": "2026-12-12T09:00:00Z",
+        "feature_def_version": "fs-v2.1.0",
+        "jd_skill_match_score": 0.1667,
+        "semantic_resume_jd_sim": 0.0773,
+        "feedback_strength_score": 0.88,
+        "improvement_severity_score": 0.8,
+        "week1_unsaid_delta_score": 0.0,
+        "promotion_readiness_gap": 0.308,
+        "workstack_delta_score": 0.8571,
+        "ramp_up_urgency_index": 1.0,
+        "weekly_available_hours": 6.0,
+        "high_load_window_ratio": 0.0,
+        "days_to_target_milestone": 21,
+        "shift_adjusted_bandwidth_norm": 0.75,
+        "missing_critical_skills": [
+          "aws_eks_helm",
+          "hybrid_rag_pgvector",
+          "langgraph",
+          "llm_eval_ops",
+          "python",
+          "redis_cluster"
+        ],
+        "leakage_blocked_count": 0,
+        "leakage_blocked_sources": []
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "module_id": "MOD-PY-11",
+          "title": "Python 3.12 Async Microservices Fast-Track for Java Engineers",
+          "skills_addressed": [
+            "python"
+          ],
+          "prerequisites": [],
+          "duration_hours": 3.0,
+          "assigned_week": 1,
+          "start_date": "2026-12-14",
+          "end_date": "2026-12-18",
+          "checkpoint_date": "2026-12-19",
+          "rationale": "Closes missing skill(s) ['python'] [Reconciled poc_assignment_brief (ADHOC-POC-103) & JD-POC-GENAI-2026-v1]; hybrid retrieval score=0.47.",
+          "evaluation_criteria": {
+            "task_title": "Port a Spring Boot REST endpoint to typed async FastAPI with Pydantic validation",
+            "deliverable_type": "Code Submission + Pytest Pass",
+            "rubric_criteria": [
+              "Strict Pydantic v2 request/response models",
+              "Async I/O without blocking the event loop",
+              "Unit test coverage >= 85%"
+            ],
+            "pass_threshold": 3.8,
+            "scale_max": 5.0,
+            "reviewer_role": "sme_assessor"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        },
+        {
+          "order_index": 2,
+          "module_id": "MOD-RAG-12",
+          "title": "Hybrid RAG with pgvector + BM25 & Chunking Provenance",
+          "skills_addressed": [
+            "hybrid_rag_pgvector"
+          ],
+          "prerequisites": [
+            "MOD-PY-11"
+          ],
+          "duration_hours": 3.5,
+          "assigned_week": 1,
+          "start_date": "2026-12-14",
+          "end_date": "2026-12-18",
+          "checkpoint_date": "2026-12-19",
+          "rationale": "Closes missing skill(s) ['hybrid_rag_pgvector'] [Reconciled poc_assignment_brief (ADHOC-POC-103) & JD-POC-GENAI-2026-v1]; hybrid retrieval score=0.33.",
+          "evaluation_criteria": {
+            "task_title": "Build a hybrid pgvector + BM25 retriever returning exact source chunk citations",
+            "deliverable_type": "Working Retriever Service + Recall Benchmark",
+            "rubric_criteria": [
+              "Hybrid RRF outperforms dense-only retrieval on acronym queries",
+              "Every answer chunk preserves document ID and section provenance",
+              "Metadata ACL filtering blocks unauthorized chunks"
+            ],
+            "pass_threshold": 4.0,
+            "scale_max": 5.0,
+            "reviewer_role": "sme_assessor"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        },
+        {
+          "order_index": 3,
+          "module_id": "MOD-LG-13",
+          "title": "Stateful Agentic Workflows with LangGraph & Human-in-the-Loop",
+          "skills_addressed": [
+            "langgraph"
+          ],
+          "prerequisites": [
+            "MOD-RAG-12"
+          ],
+          "duration_hours": 4.0,
+          "assigned_week": 2,
+          "start_date": "2026-12-21",
+          "end_date": "2026-12-25",
+          "checkpoint_date": "2026-12-26",
+          "rationale": "Closes missing skill(s) ['langgraph'] [Reconciled poc_assignment_brief (ADHOC-POC-103) & JD-POC-GENAI-2026-v1]; hybrid retrieval score=0.39.",
+          "evaluation_criteria": {
+            "task_title": "Implement a stateful LangGraph RAG PoC workflow with citation verifier and fallback node",
+            "deliverable_type": "Live PoC Demo to Innovation Lead",
+            "rubric_criteria": [
+              "Bounded loop guard prevents infinite tool-call cycles",
+              "Human-in-the-loop checkpoint pauses high-risk actions",
+              "End-to-end PoC latency p95 <= 4.5s"
+            ],
+            "pass_threshold": 4.0,
+            "scale_max": 5.0,
+            "reviewer_role": "sme_assessor"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        },
+        {
+          "order_index": 4,
+          "module_id": "MOD-EKS-14",
+          "title": "Deploying GenAI PoCs on AWS EKS with Helm & Secrets Manager",
+          "skills_addressed": [
+            "aws_eks_helm"
+          ],
+          "prerequisites": [
+            "MOD-LG-13"
+          ],
+          "duration_hours": 3.0,
+          "assigned_week": 2,
+          "start_date": "2026-12-21",
+          "end_date": "2026-12-25",
+          "checkpoint_date": "2026-12-26",
+          "rationale": "Closes missing skill(s) ['aws_eks_helm'] [Reconciled poc_assignment_brief (ADHOC-POC-103) & JD-POC-GENAI-2026-v1]; hybrid retrieval score=0.47.",
+          "evaluation_criteria": {
+            "task_title": "Deploy PoC Helm chart to EKS sandbox namespace and pass security smoke check",
+            "deliverable_type": "Helm Chart + EKS Staging URL Demo",
+            "rubric_criteria": [
+              "Non-root container image under 350MB",
+              "API keys injected via AWS Secrets Manager / IRSA, zero hardcoded secrets",
+              "Healthcheck and readiness endpoints pass rolling upgrade"
+            ],
+            "pass_threshold": 4.0,
+            "scale_max": 5.0,
+            "reviewer_role": "manager"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        },
+        {
+          "order_index": 5,
+          "module_id": "MOD-LLMEVAL-09",
+          "title": "LLM & RAG Evaluation Ops: Faithfulness, Drift & Guardrails",
+          "skills_addressed": [
+            "llm_eval_ops",
+            "prompt_guardrails"
+          ],
+          "prerequisites": [],
+          "duration_hours": 3.0,
+          "assigned_week": 3,
+          "start_date": "2026-12-28",
+          "end_date": "2027-01-01",
+          "checkpoint_date": "2027-01-02",
+          "rationale": "Closes missing skill(s) ['llm_eval_ops'] [Reconciled poc_assignment_brief (ADHOC-POC-103) & JD-POC-GENAI-2026-v1]; hybrid retrieval score=0.32.",
+          "evaluation_criteria": {
+            "task_title": "Create a 50-query golden evaluation suite with automated faithfulness & guardrail gates",
+            "deliverable_type": "Eval Harness Repo + Benchmark Dashboard",
+            "rubric_criteria": [
+              "Faithfulness >= 0.88 and Context Recall >= 0.85 on golden set",
+              "Prompt injection test cases blocked 100%",
+              "Latency and token cost logged per eval run"
+            ],
+            "pass_threshold": 4.0,
+            "scale_max": 5.0,
+            "reviewer_role": "sme_assessor"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        }
+      ],
+      "timeline_diff": null
+    },
+    "EMP-LEAK-901": {
+      "plan_id": "PLAN-EMP-LEAK-901",
+      "plan_version": 1,
+      "employee_id": "EMP-LEAK-901",
+      "display_name": "Leakage Guard Test Profile",
+      "track": "promotion",
+      "target_jd_id": "JD-STAFF-AI-2026-v2",
+      "dataset_version": "2026.12.12-v1",
+      "feature_def_version": "fs-v2.1.0",
+      "ruleset_version": "plan-rules-v1.4.0",
+      "generated_at": "2026-12-12T11:51:36.303724+00:00",
+      "human_approval_required": true,
+      "human_approval_status": "DRAFT_AWAITING_MANAGER_AND_LD_APPROVAL",
+      "must_not_do_guardrail": "AI-generated recommendation only. Never auto-approves promotions or fails probation.",
+      "feature_snapshot": {
+        "employee_id": "EMP-LEAK-901",
+        "track": "promotion",
+        "as_of_timestamp": "2026-12-12T09:00:00Z",
+        "feature_def_version": "fs-v2.1.0",
+        "jd_skill_match_score": 0.25,
+        "semantic_resume_jd_sim": 0.027,
+        "feedback_strength_score": 0.82,
+        "improvement_severity_score": 0.15,
+        "week1_unsaid_delta_score": 0.0,
+        "promotion_readiness_gap": 0.362,
+        "workstack_delta_score": 0.75,
+        "ramp_up_urgency_index": 0.767,
+        "weekly_available_hours": 6.0,
+        "high_load_window_ratio": 0.0,
+        "days_to_target_milestone": 44,
+        "shift_adjusted_bandwidth_norm": 0.75,
+        "missing_critical_skills": [
+          "architecture_adr",
+          "dpdp_data_governance",
+          "feature_store_design",
+          "llm_eval_ops",
+          "multi_squad_leadership",
+          "skew_leakage_governance"
+        ],
+        "leakage_blocked_count": 1,
+        "leakage_blocked_sources": [
+          "FUTURE_POST_TRAINING_OUTCOME"
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "module_id": "MOD-DPDP-08",
+          "title": "Enterprise Data Governance & India DPDP Act 2023 Engineering",
+          "skills_addressed": [
+            "dpdp_data_governance"
+          ],
+          "prerequisites": [],
+          "duration_hours": 2.5,
+          "assigned_week": 1,
+          "start_date": "2026-12-14",
+          "end_date": "2026-12-18",
+          "checkpoint_date": "2026-12-19",
+          "rationale": "Closes missing skill(s) ['dpdp_data_governance'] [Official JD + Interview/Appraisal Gap]; hybrid retrieval score=0.30.",
+          "evaluation_criteria": {
+            "task_title": "Implement automated PII scrubber and RBAC projection gateway for HR & L&D records",
+            "deliverable_type": "Security Design Review + Automated Tests",
+            "rubric_criteria": [
+              "Aadhaar, PAN, phone, email, and medical text scrubbed before Silver",
+              "RBAC matrix verified across all 4 personas",
+              "Consent & retention TTL metadata enforced"
+            ],
+            "pass_threshold": 4.0,
+            "scale_max": 5.0,
+            "reviewer_role": "sme_assessor"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        },
+        {
+          "order_index": 2,
+          "module_id": "MOD-FS-06",
+          "title": "Unified Offline/Online Feature Store Architecture",
+          "skills_addressed": [
+            "feature_store_design",
+            "duckdb_olap"
+          ],
+          "prerequisites": [],
+          "duration_hours": 4.0,
+          "assigned_week": 1,
+          "start_date": "2026-12-14",
+          "end_date": "2026-12-18",
+          "checkpoint_date": "2026-12-19",
+          "rationale": "Closes missing skill(s) ['feature_store_design'] [Official JD + Interview/Appraisal Gap]; hybrid retrieval score=0.14.",
+          "evaluation_criteria": {
+            "task_title": "Build a point-in-time unified feature store module serving batch and real-time APIs",
+            "deliverable_type": "Architecture Spec + Working Prototype",
+            "rubric_criteria": [
+              "Offline and online feature vectors match within 1e-6 tolerance",
+              "Feature registry documents formula, owner, and SLA",
+              "Serving p95 latency under 15ms"
+            ],
+            "pass_threshold": 4.2,
+            "scale_max": 5.0,
+            "reviewer_role": "sme_assessor"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        },
+        {
+          "order_index": 3,
+          "module_id": "MOD-ADR-10",
+          "title": "Staff Engineering: Writing High-Impact ADRs & Cross-Squad Alignment",
+          "skills_addressed": [
+            "architecture_adr",
+            "multi_squad_leadership"
+          ],
+          "prerequisites": [
+            "MOD-FS-06"
+          ],
+          "duration_hours": 3.0,
+          "assigned_week": 2,
+          "start_date": "2026-12-21",
+          "end_date": "2026-12-25",
+          "checkpoint_date": "2026-12-26",
+          "rationale": "Closes missing skill(s) ['architecture_adr', 'multi_squad_leadership'] [Official JD + Interview/Appraisal Gap]; hybrid retrieval score=0.44.",
+          "evaluation_criteria": {
+            "task_title": "Author and defend an Architecture Decision Record (ADR) before the Staff Review Board",
+            "deliverable_type": "ADR Document + 20-min Architecture Defense",
+            "rubric_criteria": [
+              "Quantifies latency, cost, and operational trade-offs across 3 options",
+              "Defines explicit must-not-do guardrails and rollback plan",
+              "Incorporates feedback from Security, SRE, and Product stakeholders"
+            ],
+            "pass_threshold": 4.2,
+            "scale_max": 5.0,
+            "reviewer_role": "manager"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        },
+        {
+          "order_index": 4,
+          "module_id": "MOD-SKEW-07",
+          "title": "Preventing Training-Serving Skew & Temporal Data Leakage",
+          "skills_addressed": [
+            "skew_leakage_governance"
+          ],
+          "prerequisites": [
+            "MOD-FS-06"
+          ],
+          "duration_hours": 3.5,
+          "assigned_week": 2,
+          "start_date": "2026-12-21",
+          "end_date": "2026-12-25",
+          "checkpoint_date": "2026-12-26",
+          "rationale": "Closes missing skill(s) ['skew_leakage_governance'] [Official JD + Interview/Appraisal Gap]; hybrid retrieval score=0.28.",
+          "evaluation_criteria": {
+            "task_title": "Audit a leaking ML feature pipeline, add temporal guards, and prove zero skew in CI",
+            "deliverable_type": "Leakage Audit Report + Pytest Suite",
+            "rubric_criteria": [
+              "Detects and blocks post-cutoff label leakage automatically",
+              "Single transform artifact shared between training and serving",
+              "Fairness parity check passes across protected shift/leave cohorts"
+            ],
+            "pass_threshold": 4.3,
+            "scale_max": 5.0,
+            "reviewer_role": "sme_assessor"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        },
+        {
+          "order_index": 5,
+          "module_id": "MOD-LLMEVAL-09",
+          "title": "LLM & RAG Evaluation Ops: Faithfulness, Drift & Guardrails",
+          "skills_addressed": [
+            "llm_eval_ops",
+            "prompt_guardrails"
+          ],
+          "prerequisites": [],
+          "duration_hours": 3.0,
+          "assigned_week": 3,
+          "start_date": "2026-12-28",
+          "end_date": "2027-01-01",
+          "checkpoint_date": "2027-01-02",
+          "rationale": "Closes missing skill(s) ['llm_eval_ops'] [Official JD + Interview/Appraisal Gap]; hybrid retrieval score=0.10.",
+          "evaluation_criteria": {
+            "task_title": "Create a 50-query golden evaluation suite with automated faithfulness & guardrail gates",
+            "deliverable_type": "Eval Harness Repo + Benchmark Dashboard",
+            "rubric_criteria": [
+              "Faithfulness >= 0.88 and Context Recall >= 0.85 on golden set",
+              "Prompt injection test cases blocked 100%",
+              "Latency and token cost logged per eval run"
+            ],
+            "pass_threshold": 4.0,
+            "scale_max": 5.0,
+            "reviewer_role": "sme_assessor"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        }
+      ],
+      "timeline_diff": null
+    }
+  },
+  "active_plans": {
+    "EMP-101": {
+      "plan_id": "PLAN-EMP-101",
+      "plan_version": 2,
+      "employee_id": "EMP-101",
+      "display_name": "Aarav Mehta",
+      "track": "onboarding",
+      "target_jd_id": "JD-PLAT-2026-v3",
+      "dataset_version": "2026.12.12-v1",
+      "feature_def_version": "fs-v2.1.0",
+      "ruleset_version": "plan-rules-v1.4.0",
+      "generated_at": "2026-12-12T11:51:36.319831+00:00",
+      "human_approval_required": true,
+      "human_approval_status": "DRAFT_AWAITING_MANAGER_AND_LD_APPROVAL",
+      "must_not_do_guardrail": "AI-generated recommendation only. Never auto-approves promotions or fails probation.",
+      "feature_snapshot": {
+        "employee_id": "EMP-101",
+        "track": "onboarding",
+        "as_of_timestamp": "2026-12-12T09:00:00Z",
+        "feature_def_version": "fs-v2.1.0",
+        "jd_skill_match_score": 0.5,
+        "semantic_resume_jd_sim": 0.0821,
+        "feedback_strength_score": 0.82,
+        "improvement_severity_score": 0.65,
+        "week1_unsaid_delta_score": 1.0,
+        "promotion_readiness_gap": 0.152,
+        "workstack_delta_score": 0.5,
+        "ramp_up_urgency_index": 0.75,
+        "weekly_available_hours": 5.92,
+        "high_load_window_ratio": 0.1667,
+        "days_to_target_milestone": 30,
+        "shift_adjusted_bandwidth_norm": 0.74,
+        "missing_critical_skills": [
+          "argocd",
+          "opentelemetry",
+          "redis_cluster",
+          "slo_incident_handoff"
+        ],
+        "leakage_blocked_count": 0,
+        "leakage_blocked_sources": []
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "module_id": "MOD-OTEL-04",
+          "title": "OpenTelemetry Distributed Tracing & Grafana Burn-Rate SLOs",
+          "skills_addressed": [
+            "opentelemetry",
+            "slo_incident_handoff"
+          ],
+          "prerequisites": [],
+          "duration_hours": 3.0,
+          "assigned_week": 1,
+          "start_date": "2026-12-14",
+          "end_date": "2026-12-18",
+          "checkpoint_date": "2026-12-19",
+          "rationale": "Closes missing skill(s) ['opentelemetry', 'slo_incident_handoff'] [Reconciled week1_unsaid_notes (ADHOC-W1-101) & JD-PLAT-2026-v3]; hybrid retrieval score=0.45.",
+          "evaluation_criteria": {
+            "task_title": "Instrument checkout endpoint with OTel and link PagerDuty SLO burn-rate dashboard",
+            "deliverable_type": "Dashboard + Trace Walkthrough",
+            "rubric_criteria": [
+              "Trace context propagated across HTTP and Redis calls",
+              "Fast-burn (2% in 1h) and slow-burn (5% in 6h) alerts configured",
+              "On-call escalation runbook linked in PR template"
+            ],
+            "pass_threshold": 4.0,
+            "scale_max": 5.0,
+            "reviewer_role": "manager"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        },
+        {
+          "order_index": 2,
+          "module_id": "MOD-K8S-01",
+          "title": "Kubernetes Production Patterns & Pod Lifecycle",
+          "skills_addressed": [
+            "kubernetes"
+          ],
+          "prerequisites": [],
+          "duration_hours": 3.0,
+          "assigned_week": 1,
+          "start_date": "2026-12-14",
+          "end_date": "2026-12-18",
+          "checkpoint_date": "2026-12-19",
+          "rationale": "Mandatory prerequisite for MOD-ARGO-02.",
+          "evaluation_criteria": {
+            "task_title": "Harden a multi-replica FastAPI Deployment manifest with HPA and PDB",
+            "deliverable_type": "Hands-on Lab + PR Review",
+            "rubric_criteria": [
+              "Liveness & readiness probes correctly isolated",
+              "PodDisruptionBudget prevents zero-availability during node drain",
+              "Zero privilege escalation in SecurityContext"
+            ],
+            "pass_threshold": 4.0,
+            "scale_max": 5.0,
+            "reviewer_role": "sme_assessor"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        },
+        {
+          "order_index": 3,
+          "module_id": "MOD-REDIS-03",
+          "title": "Redis Cluster Hash-Tags & Safe Lua Rate Limiting",
+          "skills_addressed": [
+            "redis_cluster"
+          ],
+          "prerequisites": [
+            "MOD-K8S-01"
+          ],
+          "duration_hours": 2.5,
+          "assigned_week": 2,
+          "start_date": "2026-12-21",
+          "end_date": "2026-12-25",
+          "checkpoint_date": "2026-12-26",
+          "rationale": "Closes missing skill(s) ['redis_cluster'] [Reconciled week1_unsaid_notes (ADHOC-W1-101) & JD-PLAT-2026-v3]; hybrid retrieval score=0.49.",
+          "evaluation_criteria": {
+            "task_title": "Refactor legacy Redis Lua rate-limiter for 6-node Redis Cluster without CROSSSLOT errors",
+            "deliverable_type": "Code PR + Load Test Report",
+            "rubric_criteria": [
+              "Eliminates O(N) KEYS command completely",
+              "All keys share {tenant_id} hash slot",
+              "p99 latency stays under 3ms at 5k RPS"
+            ],
+            "pass_threshold": 4.2,
+            "scale_max": 5.0,
+            "reviewer_role": "sme_assessor"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        },
+        {
+          "order_index": 4,
+          "module_id": "MOD-ARGO-02",
+          "title": "ArgoCD GitOps Canary Promotion & Release Freeze Runbook",
+          "skills_addressed": [
+            "argocd"
+          ],
+          "prerequisites": [
+            "MOD-K8S-01"
+          ],
+          "duration_hours": 3.5,
+          "assigned_week": 4,
+          "start_date": "2027-01-04",
+          "end_date": "2027-01-08",
+          "checkpoint_date": "2027-01-09",
+          "rationale": "Closes missing skill(s) ['argocd'] [Reconciled week1_unsaid_notes (ADHOC-W1-101) & JD-PLAT-2026-v3]; hybrid retrieval score=0.41.",
+          "evaluation_criteria": {
+            "task_title": "Execute staged ArgoCD canary promotion and simulated rollback in staging",
+            "deliverable_type": "Live Staging Demo + Runbook Check",
+            "rubric_criteria": [
+              "Canary analysis template halts rollout on >1% 5xx spike",
+              "Rollback completed within 3 minutes with clean Git revert",
+              "Tuesday/Thursday freeze checklist signed off"
+            ],
+            "pass_threshold": 4.0,
+            "scale_max": 5.0,
+            "reviewer_role": "sme_assessor"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        },
+        {
+          "order_index": 5,
+          "module_id": "MOD-SRE-05",
+          "title": "Team Incident Handoff, Release Freeze & SRE Escalation Protocols",
+          "skills_addressed": [
+            "slo_incident_handoff"
+          ],
+          "prerequisites": [
+            "MOD-OTEL-04"
+          ],
+          "duration_hours": 2.0,
+          "assigned_week": 3,
+          "start_date": "2026-12-28",
+          "end_date": "2027-01-01",
+          "checkpoint_date": "2027-01-02",
+          "rationale": "Closes missing skill(s) ['slo_incident_handoff'] [Reconciled week1_unsaid_notes (ADHOC-W1-101) & JD-PLAT-2026-v3]; hybrid retrieval score=0.28.",
+          "evaluation_criteria": {
+            "task_title": "Shadow one on-call handoff and produce a blameless game-day incident drill note",
+            "deliverable_type": "Game-Day Drill Sign-Off",
+            "rubric_criteria": [
+              "Accurate timeline reconstruction from OTel trace IDs",
+              "Clear severity classification and rollback decision tree",
+              "Stakeholder communication summary meets SRE template"
+            ],
+            "pass_threshold": 4.0,
+            "scale_max": 5.0,
+            "reviewer_role": "manager"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        }
+      ],
+      "timeline_diff": {
+        "diff_id": "DIFF-PLAN-EMP-101-v1-v2-EVT-CRUNCH-101",
+        "plan_id": "PLAN-EMP-101",
+        "employee_id": "EMP-101",
+        "event_id": "EVT-CRUNCH-101",
+        "event_type": "RELEASE_CRUNCH",
+        "description": "Two-week Q4 checkout stability & holiday release crunch reducing weekly study bandwidth from 6.0 hrs/wk to 1.5 hrs/wk for Weeks 2 and 3.",
+        "from_version": 1,
+        "to_version": 2,
+        "old_base_weekly_hours": 6.0,
+        "new_weekly_hours_in_affected_weeks": 1.5,
+        "affected_weeks": [
+          2,
+          3
+        ],
+        "prerequisite_order_preserved": true,
+        "latency_ms": 0.39,
+        "module_diffs": [
+          {
+            "module_id": "MOD-OTEL-04",
+            "title": "OpenTelemetry Distributed Tracing & Grafana Burn-Rate SLOs",
+            "old_week": 1,
+            "new_week": 1,
+            "old_checkpoint": "2026-12-19",
+            "new_checkpoint": "2026-12-19",
+            "shift_days": 0,
+            "shifted": false
+          },
+          {
+            "module_id": "MOD-K8S-01",
+            "title": "Kubernetes Production Patterns & Pod Lifecycle",
+            "old_week": 1,
+            "new_week": 1,
+            "old_checkpoint": "2026-12-19",
+            "new_checkpoint": "2026-12-19",
+            "shift_days": 0,
+            "shifted": false
+          },
+          {
+            "module_id": "MOD-REDIS-03",
+            "title": "Redis Cluster Hash-Tags & Safe Lua Rate Limiting",
+            "old_week": 2,
+            "new_week": 2,
+            "old_checkpoint": "2026-12-26",
+            "new_checkpoint": "2026-12-26",
+            "shift_days": 0,
+            "shifted": false
+          },
+          {
+            "module_id": "MOD-ARGO-02",
+            "title": "ArgoCD GitOps Canary Promotion & Release Freeze Runbook",
+            "old_week": 2,
+            "new_week": 4,
+            "old_checkpoint": "2026-12-26",
+            "new_checkpoint": "2027-01-09",
+            "shift_days": 14,
+            "shifted": true
+          },
+          {
+            "module_id": "MOD-SRE-05",
+            "title": "Team Incident Handoff, Release Freeze & SRE Escalation Protocols",
+            "old_week": 3,
+            "new_week": 3,
+            "old_checkpoint": "2027-01-02",
+            "new_checkpoint": "2027-01-02",
+            "shift_days": 0,
+            "shifted": false
+          }
+        ],
+        "recorded_at": "2026-12-12T11:51:36.319778+00:00"
+      }
+    },
+    "EMP-102": {
+      "plan_id": "PLAN-EMP-102",
+      "plan_version": 2,
+      "employee_id": "EMP-102",
+      "display_name": "Priya Nair",
+      "track": "promotion",
+      "target_jd_id": "JD-STAFF-AI-2026-v2",
+      "dataset_version": "2026.12.12-v1",
+      "feature_def_version": "fs-v2.1.0",
+      "ruleset_version": "plan-rules-v1.4.0",
+      "generated_at": "2026-12-12T11:51:36.335880+00:00",
+      "human_approval_required": true,
+      "human_approval_status": "DRAFT_AWAITING_MANAGER_AND_LD_APPROVAL",
+      "must_not_do_guardrail": "AI-generated recommendation only. Never auto-approves promotions or fails probation.",
+      "feature_snapshot": {
+        "employee_id": "EMP-102",
+        "track": "promotion",
+        "as_of_timestamp": "2026-12-12T09:00:00Z",
+        "feature_def_version": "fs-v2.1.0",
+        "jd_skill_match_score": 0.375,
+        "semantic_resume_jd_sim": 0.086,
+        "feedback_strength_score": 0.89,
+        "improvement_severity_score": 0.8,
+        "week1_unsaid_delta_score": 0.0,
+        "promotion_readiness_gap": 0.259,
+        "workstack_delta_score": 0.6667,
+        "ramp_up_urgency_index": 0.4423,
+        "weekly_available_hours": 5.04,
+        "high_load_window_ratio": 0.125,
+        "days_to_target_milestone": 65,
+        "shift_adjusted_bandwidth_norm": 0.63,
+        "missing_critical_skills": [
+          "architecture_adr",
+          "feature_store_design",
+          "llm_eval_ops",
+          "multi_squad_leadership",
+          "redis_cluster",
+          "skew_leakage_governance"
+        ],
+        "leakage_blocked_count": 0,
+        "leakage_blocked_sources": []
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "module_id": "MOD-FS-06",
+          "title": "Unified Offline/Online Feature Store Architecture",
+          "skills_addressed": [
+            "feature_store_design",
+            "duckdb_olap"
+          ],
+          "prerequisites": [],
+          "duration_hours": 4.0,
+          "assigned_week": 1,
+          "start_date": "2026-12-14",
+          "end_date": "2026-12-18",
+          "checkpoint_date": "2026-12-19",
+          "rationale": "Closes missing skill(s) ['feature_store_design'] [Reconciled kt_meeting_transcript (ADHOC-KT-102) & JD-STAFF-AI-2026-v2]; hybrid retrieval score=0.48.",
+          "evaluation_criteria": {
+            "task_title": "Build a point-in-time unified feature store module serving batch and real-time APIs",
+            "deliverable_type": "Architecture Spec + Working Prototype",
+            "rubric_criteria": [
+              "Offline and online feature vectors match within 1e-6 tolerance",
+              "Feature registry documents formula, owner, and SLA",
+              "Serving p95 latency under 15ms"
+            ],
+            "pass_threshold": 4.2,
+            "scale_max": 5.0,
+            "reviewer_role": "sme_assessor"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        },
+        {
+          "order_index": 2,
+          "module_id": "MOD-ADR-10",
+          "title": "Staff Engineering: Writing High-Impact ADRs & Cross-Squad Alignment",
+          "skills_addressed": [
+            "architecture_adr",
+            "multi_squad_leadership"
+          ],
+          "prerequisites": [
+            "MOD-FS-06"
+          ],
+          "duration_hours": 3.0,
+          "assigned_week": 1,
+          "start_date": "2026-12-14",
+          "end_date": "2026-12-18",
+          "checkpoint_date": "2026-12-19",
+          "rationale": "Closes missing skill(s) ['architecture_adr', 'multi_squad_leadership'] [Reconciled kt_meeting_transcript (ADHOC-KT-102) & JD-STAFF-AI-2026-v2]; hybrid retrieval score=0.28.",
+          "evaluation_criteria": {
+            "task_title": "Author and defend an Architecture Decision Record (ADR) before the Staff Review Board",
+            "deliverable_type": "ADR Document + 20-min Architecture Defense",
+            "rubric_criteria": [
+              "Quantifies latency, cost, and operational trade-offs across 3 options",
+              "Defines explicit must-not-do guardrails and rollback plan",
+              "Incorporates feedback from Security, SRE, and Product stakeholders"
+            ],
+            "pass_threshold": 4.2,
+            "scale_max": 5.0,
+            "reviewer_role": "manager"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        },
+        {
+          "order_index": 3,
+          "module_id": "MOD-SKEW-07",
+          "title": "Preventing Training-Serving Skew & Temporal Data Leakage",
+          "skills_addressed": [
+            "skew_leakage_governance"
+          ],
+          "prerequisites": [
+            "MOD-FS-06"
+          ],
+          "duration_hours": 3.5,
+          "assigned_week": 2,
+          "start_date": "2026-12-21",
+          "end_date": "2026-12-25",
+          "checkpoint_date": "2026-12-26",
+          "rationale": "Closes missing skill(s) ['skew_leakage_governance'] [Reconciled kt_meeting_transcript (ADHOC-KT-102) & JD-STAFF-AI-2026-v2]; hybrid retrieval score=0.33.",
+          "evaluation_criteria": {
+            "task_title": "Audit a leaking ML feature pipeline, add temporal guards, and prove zero skew in CI",
+            "deliverable_type": "Leakage Audit Report + Pytest Suite",
+            "rubric_criteria": [
+              "Detects and blocks post-cutoff label leakage automatically",
+              "Single transform artifact shared between training and serving",
+              "Fairness parity check passes across protected shift/leave cohorts"
+            ],
+            "pass_threshold": 4.3,
+            "scale_max": 5.0,
+            "reviewer_role": "sme_assessor"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        },
+        {
+          "order_index": 4,
+          "module_id": "MOD-LLMEVAL-09",
+          "title": "LLM & RAG Evaluation Ops: Faithfulness, Drift & Guardrails",
+          "skills_addressed": [
+            "llm_eval_ops",
+            "prompt_guardrails"
+          ],
+          "prerequisites": [],
+          "duration_hours": 3.0,
+          "assigned_week": 4,
+          "start_date": "2027-01-04",
+          "end_date": "2027-01-08",
+          "checkpoint_date": "2027-01-09",
+          "rationale": "Closes missing skill(s) ['llm_eval_ops'] [Reconciled kt_meeting_transcript (ADHOC-KT-102) & JD-STAFF-AI-2026-v2]; hybrid retrieval score=0.24.",
+          "evaluation_criteria": {
+            "task_title": "Create a 50-query golden evaluation suite with automated faithfulness & guardrail gates",
+            "deliverable_type": "Eval Harness Repo + Benchmark Dashboard",
+            "rubric_criteria": [
+              "Faithfulness >= 0.88 and Context Recall >= 0.85 on golden set",
+              "Prompt injection test cases blocked 100%",
+              "Latency and token cost logged per eval run"
+            ],
+            "pass_threshold": 4.0,
+            "scale_max": 5.0,
+            "reviewer_role": "sme_assessor"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        }
+      ],
+      "timeline_diff": {
+        "diff_id": "DIFF-PLAN-EMP-102-v1-v2-EVT-LEAVE-102",
+        "plan_id": "PLAN-EMP-102",
+        "employee_id": "EMP-102",
+        "event_id": "EVT-LEAVE-102",
+        "event_type": "APPROVED_LEAVE",
+        "description": "Approved 1-week annual leave in Week 3 reducing study bandwidth to 0.0 hrs/wk during Week 3 (fairness-protected: zero fitment penalty).",
+        "from_version": 1,
+        "to_version": 2,
+        "old_base_weekly_hours": 5.5,
+        "new_weekly_hours_in_affected_weeks": 0.0,
+        "affected_weeks": [
+          3
+        ],
+        "prerequisite_order_preserved": true,
+        "latency_ms": 0.41,
+        "module_diffs": [
+          {
+            "module_id": "MOD-FS-06",
+            "title": "Unified Offline/Online Feature Store Architecture",
+            "old_week": 1,
+            "new_week": 1,
+            "old_checkpoint": "2026-12-19",
+            "new_checkpoint": "2026-12-19",
+            "shift_days": 0,
+            "shifted": false
+          },
+          {
+            "module_id": "MOD-ADR-10",
+            "title": "Staff Engineering: Writing High-Impact ADRs & Cross-Squad Alignment",
+            "old_week": 1,
+            "new_week": 1,
+            "old_checkpoint": "2026-12-19",
+            "new_checkpoint": "2026-12-19",
+            "shift_days": 0,
+            "shifted": false
+          },
+          {
+            "module_id": "MOD-SKEW-07",
+            "title": "Preventing Training-Serving Skew & Temporal Data Leakage",
+            "old_week": 2,
+            "new_week": 2,
+            "old_checkpoint": "2026-12-26",
+            "new_checkpoint": "2026-12-26",
+            "shift_days": 0,
+            "shifted": false
+          },
+          {
+            "module_id": "MOD-LLMEVAL-09",
+            "title": "LLM & RAG Evaluation Ops: Faithfulness, Drift & Guardrails",
+            "old_week": 3,
+            "new_week": 4,
+            "old_checkpoint": "2027-01-02",
+            "new_checkpoint": "2027-01-09",
+            "shift_days": 7,
+            "shifted": true
+          }
+        ],
+        "recorded_at": "2026-12-12T11:51:36.335834+00:00"
+      }
+    },
+    "EMP-103": {
+      "plan_id": "PLAN-EMP-103",
+      "plan_version": 2,
+      "employee_id": "EMP-103",
+      "display_name": "Rohan Kulkarni",
+      "track": "workstack_poc",
+      "target_jd_id": "JD-POC-GENAI-2026-v1",
+      "dataset_version": "2026.12.12-v1",
+      "feature_def_version": "fs-v2.1.0",
+      "ruleset_version": "plan-rules-v1.4.0",
+      "generated_at": "2026-12-12T11:51:36.351920+00:00",
+      "human_approval_required": true,
+      "human_approval_status": "DRAFT_AWAITING_MANAGER_AND_LD_APPROVAL",
+      "must_not_do_guardrail": "AI-generated recommendation only. Never auto-approves promotions or fails probation.",
+      "feature_snapshot": {
+        "employee_id": "EMP-103",
+        "track": "workstack_poc",
+        "as_of_timestamp": "2026-12-12T09:00:00Z",
+        "feature_def_version": "fs-v2.1.0",
+        "jd_skill_match_score": 0.1667,
+        "semantic_resume_jd_sim": 0.0773,
+        "feedback_strength_score": 0.88,
+        "improvement_severity_score": 0.8,
+        "week1_unsaid_delta_score": 0.0,
+        "promotion_readiness_gap": 0.308,
+        "workstack_delta_score": 0.8571,
+        "ramp_up_urgency_index": 1.0,
+        "weekly_available_hours": 6.0,
+        "high_load_window_ratio": 0.0,
+        "days_to_target_milestone": 21,
+        "shift_adjusted_bandwidth_norm": 0.75,
+        "missing_critical_skills": [
+          "aws_eks_helm",
+          "hybrid_rag_pgvector",
+          "langgraph",
+          "llm_eval_ops",
+          "python",
+          "redis_cluster"
+        ],
+        "leakage_blocked_count": 0,
+        "leakage_blocked_sources": []
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "module_id": "MOD-PY-11",
+          "title": "Python 3.12 Async Microservices Fast-Track for Java Engineers",
+          "skills_addressed": [
+            "python"
+          ],
+          "prerequisites": [],
+          "duration_hours": 3.0,
+          "assigned_week": 1,
+          "start_date": "2026-12-14",
+          "end_date": "2026-12-18",
+          "checkpoint_date": "2026-12-19",
+          "rationale": "Closes missing skill(s) ['python'] [Reconciled poc_assignment_brief (ADHOC-POC-103) & JD-POC-GENAI-2026-v1]; hybrid retrieval score=0.47.",
+          "evaluation_criteria": {
+            "task_title": "Port a Spring Boot REST endpoint to typed async FastAPI with Pydantic validation",
+            "deliverable_type": "Code Submission + Pytest Pass",
+            "rubric_criteria": [
+              "Strict Pydantic v2 request/response models",
+              "Async I/O without blocking the event loop",
+              "Unit test coverage >= 85%"
+            ],
+            "pass_threshold": 3.8,
+            "scale_max": 5.0,
+            "reviewer_role": "sme_assessor"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        },
+        {
+          "order_index": 2,
+          "module_id": "MOD-RAG-12",
+          "title": "Hybrid RAG with pgvector + BM25 & Chunking Provenance",
+          "skills_addressed": [
+            "hybrid_rag_pgvector"
+          ],
+          "prerequisites": [
+            "MOD-PY-11"
+          ],
+          "duration_hours": 3.5,
+          "assigned_week": 1,
+          "start_date": "2026-12-14",
+          "end_date": "2026-12-18",
+          "checkpoint_date": "2026-12-19",
+          "rationale": "Closes missing skill(s) ['hybrid_rag_pgvector'] [Reconciled poc_assignment_brief (ADHOC-POC-103) & JD-POC-GENAI-2026-v1]; hybrid retrieval score=0.33.",
+          "evaluation_criteria": {
+            "task_title": "Build a hybrid pgvector + BM25 retriever returning exact source chunk citations",
+            "deliverable_type": "Working Retriever Service + Recall Benchmark",
+            "rubric_criteria": [
+              "Hybrid RRF outperforms dense-only retrieval on acronym queries",
+              "Every answer chunk preserves document ID and section provenance",
+              "Metadata ACL filtering blocks unauthorized chunks"
+            ],
+            "pass_threshold": 4.0,
+            "scale_max": 5.0,
+            "reviewer_role": "sme_assessor"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        },
+        {
+          "order_index": 3,
+          "module_id": "MOD-LG-13",
+          "title": "Stateful Agentic Workflows with LangGraph & Human-in-the-Loop",
+          "skills_addressed": [
+            "langgraph"
+          ],
+          "prerequisites": [
+            "MOD-RAG-12"
+          ],
+          "duration_hours": 4.0,
+          "assigned_week": 3,
+          "start_date": "2026-12-28",
+          "end_date": "2027-01-01",
+          "checkpoint_date": "2027-01-02",
+          "rationale": "Closes missing skill(s) ['langgraph'] [Reconciled poc_assignment_brief (ADHOC-POC-103) & JD-POC-GENAI-2026-v1]; hybrid retrieval score=0.39.",
+          "evaluation_criteria": {
+            "task_title": "Implement a stateful LangGraph RAG PoC workflow with citation verifier and fallback node",
+            "deliverable_type": "Live PoC Demo to Innovation Lead",
+            "rubric_criteria": [
+              "Bounded loop guard prevents infinite tool-call cycles",
+              "Human-in-the-loop checkpoint pauses high-risk actions",
+              "End-to-end PoC latency p95 <= 4.5s"
+            ],
+            "pass_threshold": 4.0,
+            "scale_max": 5.0,
+            "reviewer_role": "sme_assessor"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        },
+        {
+          "order_index": 4,
+          "module_id": "MOD-EKS-14",
+          "title": "Deploying GenAI PoCs on AWS EKS with Helm & Secrets Manager",
+          "skills_addressed": [
+            "aws_eks_helm"
+          ],
+          "prerequisites": [
+            "MOD-LG-13"
+          ],
+          "duration_hours": 3.0,
+          "assigned_week": 3,
+          "start_date": "2026-12-28",
+          "end_date": "2027-01-01",
+          "checkpoint_date": "2027-01-02",
+          "rationale": "Closes missing skill(s) ['aws_eks_helm'] [Reconciled poc_assignment_brief (ADHOC-POC-103) & JD-POC-GENAI-2026-v1]; hybrid retrieval score=0.47.",
+          "evaluation_criteria": {
+            "task_title": "Deploy PoC Helm chart to EKS sandbox namespace and pass security smoke check",
+            "deliverable_type": "Helm Chart + EKS Staging URL Demo",
+            "rubric_criteria": [
+              "Non-root container image under 350MB",
+              "API keys injected via AWS Secrets Manager / IRSA, zero hardcoded secrets",
+              "Healthcheck and readiness endpoints pass rolling upgrade"
+            ],
+            "pass_threshold": 4.0,
+            "scale_max": 5.0,
+            "reviewer_role": "manager"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        },
+        {
+          "order_index": 5,
+          "module_id": "MOD-LLMEVAL-09",
+          "title": "LLM & RAG Evaluation Ops: Faithfulness, Drift & Guardrails",
+          "skills_addressed": [
+            "llm_eval_ops",
+            "prompt_guardrails"
+          ],
+          "prerequisites": [],
+          "duration_hours": 3.0,
+          "assigned_week": 2,
+          "start_date": "2026-12-21",
+          "end_date": "2026-12-25",
+          "checkpoint_date": "2026-12-26",
+          "rationale": "Closes missing skill(s) ['llm_eval_ops'] [Reconciled poc_assignment_brief (ADHOC-POC-103) & JD-POC-GENAI-2026-v1]; hybrid retrieval score=0.32.",
+          "evaluation_criteria": {
+            "task_title": "Create a 50-query golden evaluation suite with automated faithfulness & guardrail gates",
+            "deliverable_type": "Eval Harness Repo + Benchmark Dashboard",
+            "rubric_criteria": [
+              "Faithfulness >= 0.88 and Context Recall >= 0.85 on golden set",
+              "Prompt injection test cases blocked 100%",
+              "Latency and token cost logged per eval run"
+            ],
+            "pass_threshold": 4.0,
+            "scale_max": 5.0,
+            "reviewer_role": "sme_assessor"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        }
+      ],
+      "timeline_diff": {
+        "diff_id": "DIFF-PLAN-EMP-103-v1-v2-EVT-POC-103",
+        "plan_id": "PLAN-EMP-103",
+        "employee_id": "EMP-103",
+        "event_id": "EVT-POC-103",
+        "event_type": "POC_DEADLINE_AND_LOAD_SHIFT",
+        "description": "Client security review & PoC demo crunch reduces Week 2 study capacity from 6.0 hrs/wk to 2.0 hrs/wk while holding EKS demo priority.",
+        "from_version": 1,
+        "to_version": 2,
+        "old_base_weekly_hours": 6.0,
+        "new_weekly_hours_in_affected_weeks": 2.0,
+        "affected_weeks": [
+          2
+        ],
+        "prerequisite_order_preserved": true,
+        "latency_ms": 0.45,
+        "module_diffs": [
+          {
+            "module_id": "MOD-PY-11",
+            "title": "Python 3.12 Async Microservices Fast-Track for Java Engineers",
+            "old_week": 1,
+            "new_week": 1,
+            "old_checkpoint": "2026-12-19",
+            "new_checkpoint": "2026-12-19",
+            "shift_days": 0,
+            "shifted": false
+          },
+          {
+            "module_id": "MOD-RAG-12",
+            "title": "Hybrid RAG with pgvector + BM25 & Chunking Provenance",
+            "old_week": 1,
+            "new_week": 1,
+            "old_checkpoint": "2026-12-19",
+            "new_checkpoint": "2026-12-19",
+            "shift_days": 0,
+            "shifted": false
+          },
+          {
+            "module_id": "MOD-LG-13",
+            "title": "Stateful Agentic Workflows with LangGraph & Human-in-the-Loop",
+            "old_week": 2,
+            "new_week": 3,
+            "old_checkpoint": "2026-12-26",
+            "new_checkpoint": "2027-01-02",
+            "shift_days": 7,
+            "shifted": true
+          },
+          {
+            "module_id": "MOD-EKS-14",
+            "title": "Deploying GenAI PoCs on AWS EKS with Helm & Secrets Manager",
+            "old_week": 2,
+            "new_week": 3,
+            "old_checkpoint": "2026-12-26",
+            "new_checkpoint": "2027-01-02",
+            "shift_days": 7,
+            "shifted": true
+          },
+          {
+            "module_id": "MOD-LLMEVAL-09",
+            "title": "LLM & RAG Evaluation Ops: Faithfulness, Drift & Guardrails",
+            "old_week": 3,
+            "new_week": 2,
+            "old_checkpoint": "2027-01-02",
+            "new_checkpoint": "2026-12-26",
+            "shift_days": -7,
+            "shifted": true
+          }
+        ],
+        "recorded_at": "2026-12-12T11:51:36.351864+00:00"
+      }
+    },
+    "EMP-LEAK-901": {
+      "plan_id": "PLAN-EMP-LEAK-901",
+      "plan_version": 1,
+      "employee_id": "EMP-LEAK-901",
+      "display_name": "Leakage Guard Test Profile",
+      "track": "promotion",
+      "target_jd_id": "JD-STAFF-AI-2026-v2",
+      "dataset_version": "2026.12.12-v1",
+      "feature_def_version": "fs-v2.1.0",
+      "ruleset_version": "plan-rules-v1.4.0",
+      "generated_at": "2026-12-12T11:51:36.303724+00:00",
+      "human_approval_required": true,
+      "human_approval_status": "DRAFT_AWAITING_MANAGER_AND_LD_APPROVAL",
+      "must_not_do_guardrail": "AI-generated recommendation only. Never auto-approves promotions or fails probation.",
+      "feature_snapshot": {
+        "employee_id": "EMP-LEAK-901",
+        "track": "promotion",
+        "as_of_timestamp": "2026-12-12T09:00:00Z",
+        "feature_def_version": "fs-v2.1.0",
+        "jd_skill_match_score": 0.25,
+        "semantic_resume_jd_sim": 0.027,
+        "feedback_strength_score": 0.82,
+        "improvement_severity_score": 0.15,
+        "week1_unsaid_delta_score": 0.0,
+        "promotion_readiness_gap": 0.362,
+        "workstack_delta_score": 0.75,
+        "ramp_up_urgency_index": 0.767,
+        "weekly_available_hours": 6.0,
+        "high_load_window_ratio": 0.0,
+        "days_to_target_milestone": 44,
+        "shift_adjusted_bandwidth_norm": 0.75,
+        "missing_critical_skills": [
+          "architecture_adr",
+          "dpdp_data_governance",
+          "feature_store_design",
+          "llm_eval_ops",
+          "multi_squad_leadership",
+          "skew_leakage_governance"
+        ],
+        "leakage_blocked_count": 1,
+        "leakage_blocked_sources": [
+          "FUTURE_POST_TRAINING_OUTCOME"
+        ]
+      },
+      "modules": [
+        {
+          "order_index": 1,
+          "module_id": "MOD-DPDP-08",
+          "title": "Enterprise Data Governance & India DPDP Act 2023 Engineering",
+          "skills_addressed": [
+            "dpdp_data_governance"
+          ],
+          "prerequisites": [],
+          "duration_hours": 2.5,
+          "assigned_week": 1,
+          "start_date": "2026-12-14",
+          "end_date": "2026-12-18",
+          "checkpoint_date": "2026-12-19",
+          "rationale": "Closes missing skill(s) ['dpdp_data_governance'] [Official JD + Interview/Appraisal Gap]; hybrid retrieval score=0.30.",
+          "evaluation_criteria": {
+            "task_title": "Implement automated PII scrubber and RBAC projection gateway for HR & L&D records",
+            "deliverable_type": "Security Design Review + Automated Tests",
+            "rubric_criteria": [
+              "Aadhaar, PAN, phone, email, and medical text scrubbed before Silver",
+              "RBAC matrix verified across all 4 personas",
+              "Consent & retention TTL metadata enforced"
+            ],
+            "pass_threshold": 4.0,
+            "scale_max": 5.0,
+            "reviewer_role": "sme_assessor"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        },
+        {
+          "order_index": 2,
+          "module_id": "MOD-FS-06",
+          "title": "Unified Offline/Online Feature Store Architecture",
+          "skills_addressed": [
+            "feature_store_design",
+            "duckdb_olap"
+          ],
+          "prerequisites": [],
+          "duration_hours": 4.0,
+          "assigned_week": 1,
+          "start_date": "2026-12-14",
+          "end_date": "2026-12-18",
+          "checkpoint_date": "2026-12-19",
+          "rationale": "Closes missing skill(s) ['feature_store_design'] [Official JD + Interview/Appraisal Gap]; hybrid retrieval score=0.14.",
+          "evaluation_criteria": {
+            "task_title": "Build a point-in-time unified feature store module serving batch and real-time APIs",
+            "deliverable_type": "Architecture Spec + Working Prototype",
+            "rubric_criteria": [
+              "Offline and online feature vectors match within 1e-6 tolerance",
+              "Feature registry documents formula, owner, and SLA",
+              "Serving p95 latency under 15ms"
+            ],
+            "pass_threshold": 4.2,
+            "scale_max": 5.0,
+            "reviewer_role": "sme_assessor"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        },
+        {
+          "order_index": 3,
+          "module_id": "MOD-ADR-10",
+          "title": "Staff Engineering: Writing High-Impact ADRs & Cross-Squad Alignment",
+          "skills_addressed": [
+            "architecture_adr",
+            "multi_squad_leadership"
+          ],
+          "prerequisites": [
+            "MOD-FS-06"
+          ],
+          "duration_hours": 3.0,
+          "assigned_week": 2,
+          "start_date": "2026-12-21",
+          "end_date": "2026-12-25",
+          "checkpoint_date": "2026-12-26",
+          "rationale": "Closes missing skill(s) ['architecture_adr', 'multi_squad_leadership'] [Official JD + Interview/Appraisal Gap]; hybrid retrieval score=0.44.",
+          "evaluation_criteria": {
+            "task_title": "Author and defend an Architecture Decision Record (ADR) before the Staff Review Board",
+            "deliverable_type": "ADR Document + 20-min Architecture Defense",
+            "rubric_criteria": [
+              "Quantifies latency, cost, and operational trade-offs across 3 options",
+              "Defines explicit must-not-do guardrails and rollback plan",
+              "Incorporates feedback from Security, SRE, and Product stakeholders"
+            ],
+            "pass_threshold": 4.2,
+            "scale_max": 5.0,
+            "reviewer_role": "manager"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        },
+        {
+          "order_index": 4,
+          "module_id": "MOD-SKEW-07",
+          "title": "Preventing Training-Serving Skew & Temporal Data Leakage",
+          "skills_addressed": [
+            "skew_leakage_governance"
+          ],
+          "prerequisites": [
+            "MOD-FS-06"
+          ],
+          "duration_hours": 3.5,
+          "assigned_week": 2,
+          "start_date": "2026-12-21",
+          "end_date": "2026-12-25",
+          "checkpoint_date": "2026-12-26",
+          "rationale": "Closes missing skill(s) ['skew_leakage_governance'] [Official JD + Interview/Appraisal Gap]; hybrid retrieval score=0.28.",
+          "evaluation_criteria": {
+            "task_title": "Audit a leaking ML feature pipeline, add temporal guards, and prove zero skew in CI",
+            "deliverable_type": "Leakage Audit Report + Pytest Suite",
+            "rubric_criteria": [
+              "Detects and blocks post-cutoff label leakage automatically",
+              "Single transform artifact shared between training and serving",
+              "Fairness parity check passes across protected shift/leave cohorts"
+            ],
+            "pass_threshold": 4.3,
+            "scale_max": 5.0,
+            "reviewer_role": "sme_assessor"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        },
+        {
+          "order_index": 5,
+          "module_id": "MOD-LLMEVAL-09",
+          "title": "LLM & RAG Evaluation Ops: Faithfulness, Drift & Guardrails",
+          "skills_addressed": [
+            "llm_eval_ops",
+            "prompt_guardrails"
+          ],
+          "prerequisites": [],
+          "duration_hours": 3.0,
+          "assigned_week": 3,
+          "start_date": "2026-12-28",
+          "end_date": "2027-01-01",
+          "checkpoint_date": "2027-01-02",
+          "rationale": "Closes missing skill(s) ['llm_eval_ops'] [Official JD + Interview/Appraisal Gap]; hybrid retrieval score=0.10.",
+          "evaluation_criteria": {
+            "task_title": "Create a 50-query golden evaluation suite with automated faithfulness & guardrail gates",
+            "deliverable_type": "Eval Harness Repo + Benchmark Dashboard",
+            "rubric_criteria": [
+              "Faithfulness >= 0.88 and Context Recall >= 0.85 on golden set",
+              "Prompt injection test cases blocked 100%",
+              "Latency and token cost logged per eval run"
+            ],
+            "pass_threshold": 4.0,
+            "scale_max": 5.0,
+            "reviewer_role": "sme_assessor"
+          },
+          "human_review_status": "PENDING_HUMAN_REVIEW"
+        }
+      ],
+      "timeline_diff": null
+    }
+  },
+  "schedule_diffs": [
+    {
+      "diff_id": "DIFF-PLAN-EMP-101-v1-v2-EVT-CRUNCH-101",
+      "plan_id": "PLAN-EMP-101",
+      "employee_id": "EMP-101",
+      "event_id": "EVT-CRUNCH-101",
+      "event_type": "RELEASE_CRUNCH",
+      "description": "Two-week Q4 checkout stability & holiday release crunch reducing weekly study bandwidth from 6.0 hrs/wk to 1.5 hrs/wk for Weeks 2 and 3.",
+      "from_version": 1,
+      "to_version": 2,
+      "old_base_weekly_hours": 6.0,
+      "new_weekly_hours_in_affected_weeks": 1.5,
+      "affected_weeks": [
+        2,
+        3
+      ],
+      "prerequisite_order_preserved": true,
+      "latency_ms": 0.39,
+      "module_diffs": [
+        {
+          "module_id": "MOD-OTEL-04",
+          "title": "OpenTelemetry Distributed Tracing & Grafana Burn-Rate SLOs",
+          "old_week": 1,
+          "new_week": 1,
+          "old_checkpoint": "2026-12-19",
+          "new_checkpoint": "2026-12-19",
+          "shift_days": 0,
+          "shifted": false
+        },
+        {
+          "module_id": "MOD-K8S-01",
+          "title": "Kubernetes Production Patterns & Pod Lifecycle",
+          "old_week": 1,
+          "new_week": 1,
+          "old_checkpoint": "2026-12-19",
+          "new_checkpoint": "2026-12-19",
+          "shift_days": 0,
+          "shifted": false
+        },
+        {
+          "module_id": "MOD-REDIS-03",
+          "title": "Redis Cluster Hash-Tags & Safe Lua Rate Limiting",
+          "old_week": 2,
+          "new_week": 2,
+          "old_checkpoint": "2026-12-26",
+          "new_checkpoint": "2026-12-26",
+          "shift_days": 0,
+          "shifted": false
+        },
+        {
+          "module_id": "MOD-ARGO-02",
+          "title": "ArgoCD GitOps Canary Promotion & Release Freeze Runbook",
+          "old_week": 2,
+          "new_week": 4,
+          "old_checkpoint": "2026-12-26",
+          "new_checkpoint": "2027-01-09",
+          "shift_days": 14,
+          "shifted": true
+        },
+        {
+          "module_id": "MOD-SRE-05",
+          "title": "Team Incident Handoff, Release Freeze & SRE Escalation Protocols",
+          "old_week": 3,
+          "new_week": 3,
+          "old_checkpoint": "2027-01-02",
+          "new_checkpoint": "2027-01-02",
+          "shift_days": 0,
+          "shifted": false
+        }
+      ],
+      "recorded_at": "2026-12-12T11:51:36.319778+00:00"
+    },
+    {
+      "diff_id": "DIFF-PLAN-EMP-102-v1-v2-EVT-LEAVE-102",
+      "plan_id": "PLAN-EMP-102",
+      "employee_id": "EMP-102",
+      "event_id": "EVT-LEAVE-102",
+      "event_type": "APPROVED_LEAVE",
+      "description": "Approved 1-week annual leave in Week 3 reducing study bandwidth to 0.0 hrs/wk during Week 3 (fairness-protected: zero fitment penalty).",
+      "from_version": 1,
+      "to_version": 2,
+      "old_base_weekly_hours": 5.5,
+      "new_weekly_hours_in_affected_weeks": 0.0,
+      "affected_weeks": [
+        3
+      ],
+      "prerequisite_order_preserved": true,
+      "latency_ms": 0.41,
+      "module_diffs": [
+        {
+          "module_id": "MOD-FS-06",
+          "title": "Unified Offline/Online Feature Store Architecture",
+          "old_week": 1,
+          "new_week": 1,
+          "old_checkpoint": "2026-12-19",
+          "new_checkpoint": "2026-12-19",
+          "shift_days": 0,
+          "shifted": false
+        },
+        {
+          "module_id": "MOD-ADR-10",
+          "title": "Staff Engineering: Writing High-Impact ADRs & Cross-Squad Alignment",
+          "old_week": 1,
+          "new_week": 1,
+          "old_checkpoint": "2026-12-19",
+          "new_checkpoint": "2026-12-19",
+          "shift_days": 0,
+          "shifted": false
+        },
+        {
+          "module_id": "MOD-SKEW-07",
+          "title": "Preventing Training-Serving Skew & Temporal Data Leakage",
+          "old_week": 2,
+          "new_week": 2,
+          "old_checkpoint": "2026-12-26",
+          "new_checkpoint": "2026-12-26",
+          "shift_days": 0,
+          "shifted": false
+        },
+        {
+          "module_id": "MOD-LLMEVAL-09",
+          "title": "LLM & RAG Evaluation Ops: Faithfulness, Drift & Guardrails",
+          "old_week": 3,
+          "new_week": 4,
+          "old_checkpoint": "2027-01-02",
+          "new_checkpoint": "2027-01-09",
+          "shift_days": 7,
+          "shifted": true
+        }
+      ],
+      "recorded_at": "2026-12-12T11:51:36.335834+00:00"
+    },
+    {
+      "diff_id": "DIFF-PLAN-EMP-103-v1-v2-EVT-POC-103",
+      "plan_id": "PLAN-EMP-103",
+      "employee_id": "EMP-103",
+      "event_id": "EVT-POC-103",
+      "event_type": "POC_DEADLINE_AND_LOAD_SHIFT",
+      "description": "Client security review & PoC demo crunch reduces Week 2 study capacity from 6.0 hrs/wk to 2.0 hrs/wk while holding EKS demo priority.",
+      "from_version": 1,
+      "to_version": 2,
+      "old_base_weekly_hours": 6.0,
+      "new_weekly_hours_in_affected_weeks": 2.0,
+      "affected_weeks": [
+        2
+      ],
+      "prerequisite_order_preserved": true,
+      "latency_ms": 0.45,
+      "module_diffs": [
+        {
+          "module_id": "MOD-PY-11",
+          "title": "Python 3.12 Async Microservices Fast-Track for Java Engineers",
+          "old_week": 1,
+          "new_week": 1,
+          "old_checkpoint": "2026-12-19",
+          "new_checkpoint": "2026-12-19",
+          "shift_days": 0,
+          "shifted": false
+        },
+        {
+          "module_id": "MOD-RAG-12",
+          "title": "Hybrid RAG with pgvector + BM25 & Chunking Provenance",
+          "old_week": 1,
+          "new_week": 1,
+          "old_checkpoint": "2026-12-19",
+          "new_checkpoint": "2026-12-19",
+          "shift_days": 0,
+          "shifted": false
+        },
+        {
+          "module_id": "MOD-LG-13",
+          "title": "Stateful Agentic Workflows with LangGraph & Human-in-the-Loop",
+          "old_week": 2,
+          "new_week": 3,
+          "old_checkpoint": "2026-12-26",
+          "new_checkpoint": "2027-01-02",
+          "shift_days": 7,
+          "shifted": true
+        },
+        {
+          "module_id": "MOD-EKS-14",
+          "title": "Deploying GenAI PoCs on AWS EKS with Helm & Secrets Manager",
+          "old_week": 2,
+          "new_week": 3,
+          "old_checkpoint": "2026-12-26",
+          "new_checkpoint": "2027-01-02",
+          "shift_days": 7,
+          "shifted": true
+        },
+        {
+          "module_id": "MOD-LLMEVAL-09",
+          "title": "LLM & RAG Evaluation Ops: Faithfulness, Drift & Guardrails",
+          "old_week": 3,
+          "new_week": 2,
+          "old_checkpoint": "2027-01-02",
+          "new_checkpoint": "2026-12-26",
+          "shift_days": -7,
+          "shifted": true
+        }
+      ],
+      "recorded_at": "2026-12-12T11:51:36.351864+00:00"
+    }
+  ],
+  "drift_report": {
+    "baseline_cohort": "2026_Q3_verified_baseline",
+    "baseline_count": 8,
+    "current_batch_count": 4,
+    "psi_metrics": {
+      "jd_skill_match_score": {
+        "psi": 17.8557,
+        "status": "CRITICAL_DRIFT"
+      },
+      "workstack_delta_score": {
+        "psi": 17.5171,
+        "status": "CRITICAL_DRIFT"
+      },
+      "weekly_available_hours": {
+        "psi": 17.8557,
+        "status": "CRITICAL_DRIFT"
+      }
+    },
+    "baseline_rubric_pass_rate": 0.875,
+    "current_rubric_pass_rate": 0.25,
+    "current_avg_schedule_slippage": 0.33,
+    "unseen_stack_terms": [
+      "cuda_tensorrt",
+      "mcp_server",
+      "otel_ebpf",
+      "ray_serve",
+      "vllm"
+    ],
+    "alerts": [
+      {
+        "type": "DATA_DRIFT",
+        "severity": "CRITICAL",
+        "metric": "jd_skill_match_score",
+        "message": "PSI=17.8557 exceeds critical threshold (0.25). Trigger feature recalibration."
+      },
+      {
+        "type": "DATA_DRIFT",
+        "severity": "CRITICAL",
+        "metric": "workstack_delta_score",
+        "message": "PSI=17.5171 exceeds critical threshold (0.25). Trigger feature recalibration."
+      },
+      {
+        "type": "DATA_DRIFT",
+        "severity": "CRITICAL",
+        "metric": "weekly_available_hours",
+        "message": "PSI=17.8557 exceeds critical threshold (0.25). Trigger feature recalibration."
+      },
+      {
+        "type": "CONCEPT_DRIFT_RUBRIC_PASS_DROP",
+        "severity": "CRITICAL",
+        "metric": "rubric_pass_rate",
+        "message": "Rubric pass rate dropped from 0.88 to 0.25 (< 0.7). Review module depth & rubric calibration."
+      },
+      {
+        "type": "SCHEDULE_SLIPPAGE_DRIFT",
+        "severity": "WARNING",
+        "metric": "schedule_slippage_ratio",
+        "message": "Average schedule slippage 0.33 exceeds 0.2. Trigger capacity-heuristic recalibration."
+      },
+      {
+        "type": "NEW_TECH_STACK_DETECTED",
+        "severity": "WARNING",
+        "metric": "unseen_stack_terms",
+        "message": "Unseen PoC/JD stack terms detected: ['cuda_tensorrt', 'mcp_server', 'otel_ebpf', 'ray_serve', 'vllm']. Trigger L&D catalogue authoring workflow."
+      }
+    ],
+    "retraining_recommended": true
+  }
+}

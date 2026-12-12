@@ -1,0 +1,78 @@
+[
+  {
+    "schedule_feed_id": "SCH-101",
+    "employee_id": "EMP-101",
+    "as_of_timestamp": "2026-12-12T09:00:00Z",
+    "shift_type": "general_day",
+    "base_weekly_hours": 6.0,
+    "approved_leave_days_next_30d": 0,
+    "leave_reason_raw": null,
+    "high_load_windows": [
+      {
+        "window_id": "HLW-101-1",
+        "label": "Onboarding Buddy Syncs",
+        "start_week": 1,
+        "end_week": 1,
+        "deduction_hours_per_week": 0.5
+      }
+    ],
+    "target_milestone_date": "2027-01-11",
+    "planning_horizon_weeks": 6
+  },
+  {
+    "schedule_feed_id": "SCH-102",
+    "employee_id": "EMP-102",
+    "as_of_timestamp": "2026-12-12T09:00:00Z",
+    "shift_type": "rotational_evening",
+    "base_weekly_hours": 5.5,
+    "approved_leave_days_next_30d": 3,
+    "leave_reason_raw": "Approved annual family leave (non-medical)",
+    "high_load_windows": [
+      {
+        "window_id": "HLW-102-1",
+        "label": "Quarter-End Lakehouse Freeze",
+        "start_week": 2,
+        "end_week": 2,
+        "deduction_hours_per_week": 1.5
+      }
+    ],
+    "target_milestone_date": "2027-02-15",
+    "planning_horizon_weeks": 8
+  },
+  {
+    "schedule_feed_id": "SCH-103",
+    "employee_id": "EMP-103",
+    "as_of_timestamp": "2026-12-12T09:00:00Z",
+    "shift_type": "general_day",
+    "base_weekly_hours": 6.0,
+    "approved_leave_days_next_30d": 0,
+    "leave_reason_raw": null,
+    "high_load_windows": [],
+    "target_milestone_date": "2027-01-02",
+    "planning_horizon_weeks": 4
+  },
+  {
+    "schedule_feed_id": "SCH-BAD-999",
+    "employee_id": "EMP-BAD-999",
+    "as_of_timestamp": "2026-12-12T09:00:00Z",
+    "shift_type": "general_day",
+    "base_weekly_hours": 5.0,
+    "approved_leave_days_next_30d": 5,
+    "leave_reason_raw": "Patient hospitalized for lumbar surgery at Apollo Hospital; medical certificate attached.",
+    "high_load_windows": [],
+    "target_milestone_date": "2027-01-20",
+    "planning_horizon_weeks": 6
+  },
+  {
+    "schedule_feed_id": "SCH-LEAK-901",
+    "employee_id": "EMP-LEAK-901",
+    "as_of_timestamp": "2026-12-12T09:00:00Z",
+    "shift_type": "general_day",
+    "base_weekly_hours": 6.0,
+    "approved_leave_days_next_30d": 0,
+    "leave_reason_raw": null,
+    "high_load_windows": [],
+    "target_milestone_date": "2027-01-25",
+    "planning_horizon_weeks": 6
+  }
+]

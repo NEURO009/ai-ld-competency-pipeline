@@ -1,0 +1,191 @@
+[
+  {
+    "employee_id": "EMP-101",
+    "display_name": "Aarav Mehta",
+    "track": "onboarding",
+    "target_jd_id": "JD-PLAT-2026-v3",
+    "jd_version": "2026.3",
+    "as_of_timestamp": "2026-12-12T09:00:00Z",
+    "consent_dpdp_granted": true,
+    "consent_purpose": "ld_onboarding_competency_plan",
+    "current_role": "New Joiner - Senior Backend & Platform Engineer",
+    "current_stack": ["python", "fastapi", "postgresql", "docker", "aws_ec2"],
+    "verified_skills": ["python", "fastapi", "postgresql", "kubernetes"],
+    "resume_summary": "5 years building Python FastAPI microservices and PostgreSQL data backends on AWS EC2 with Docker and introductory Kubernetes exposure.",
+    "feedback_signals": [
+      {
+        "source": "interview_panel_round_1",
+        "timestamp": "2026-11-25T10:00:00Z",
+        "rating": 4.2,
+        "positives": ["Clean Python API layering", "Strong PostgreSQL query optimization"],
+        "improvement_areas": [
+          {"skill": "argocd", "severity": "critical", "note": "No prior GitOps ArgoCD rollout experience"},
+          {"skill": "opentelemetry", "severity": "moderate", "note": "Used basic logging rather than distributed OTel tracing"}
+        ],
+        "narrative": "Strong backend fundamentals and SQL depth; needs structured onboarding on ArgoCD canary promotions and OpenTelemetry SLO monitoring."
+      },
+      {
+        "source": "interview_panel_round_2",
+        "timestamp": "2026-11-28T14:00:00Z",
+        "rating": 4.0,
+        "positives": ["Good concurrency understanding"],
+        "improvement_areas": [
+          {"skill": "redis_cluster", "severity": "critical", "note": "Unfamiliar with Redis Cluster hash-tags and multi-key Lua constraints"}
+        ],
+        "narrative": "Solid architecture instincts; requires ramp-up on clustered Redis Lua patterns and team SRE escalation protocols."
+      }
+    ],
+    "schedule_feed_id": "SCH-101"
+  },
+  {
+    "employee_id": "EMP-102",
+    "display_name": "Priya Nair",
+    "track": "promotion",
+    "target_jd_id": "JD-STAFF-AI-2026-v2",
+    "jd_version": "2026.2",
+    "as_of_timestamp": "2026-12-12T09:00:00Z",
+    "consent_dpdp_granted": true,
+    "consent_purpose": "ld_promotion_readiness_plan",
+    "current_role": "Senior Data Engineer",
+    "current_stack": ["spark", "airflow", "duckdb_olap", "python", "sql"],
+    "verified_skills": ["spark", "duckdb_olap", "dpdp_data_governance"],
+    "resume_summary": "7 years scaling Spark and DuckDB Lakehouse ETL pipelines, leading Bronze-Silver-Gold reliability initiatives and data governance audits.",
+    "project_delivery_history": [
+      "Led Lakehouse Bronze-Silver-Gold migration reducing batch SLA breaches by 38%",
+      "Delivered GDPR/DPDP PII tokenization batch job across 14 HR tables"
+    ],
+    "feedback_signals": [
+      {
+        "source": "appraisal_2026_h1",
+        "timestamp": "2026-07-15T12:00:00Z",
+        "rating": 4.6,
+        "positives": ["Consistent batch ETL execution", "Mentors 4 mid-level engineers"],
+        "improvement_areas": [
+          {"skill": "feature_store_design", "severity": "critical", "note": "Needs hands-on ownership of dual offline/online feature stores"},
+          {"skill": "skew_leakage_governance", "severity": "critical", "note": "Must formalize automated leakage & skew prevention gates"}
+        ],
+        "narrative": "Exceeds expectations in batch reliability; for Staff AI Platform promotion, must demonstrate online feature store design and skew/leakage governance."
+      },
+      {
+        "source": "feedback_360_mentor",
+        "timestamp": "2026-11-10T16:30:00Z",
+        "rating": 4.3,
+        "positives": ["Clear technical documentation", "High ownership"],
+        "improvement_areas": [
+          {"skill": "architecture_adr", "severity": "moderate", "note": "Needs Staff-level multi-squad ADR defense experience"},
+          {"skill": "llm_eval_ops", "severity": "moderate", "note": "Limited exposure to LLM evaluation pipelines"}
+        ],
+        "narrative": "Strong candidate for Staff growth once she leads a cross-squad ADR review and builds an LLM eval + feature store governance showcase."
+      }
+    ],
+    "schedule_feed_id": "SCH-102"
+  },
+  {
+    "employee_id": "EMP-103",
+    "display_name": "Rohan Kulkarni",
+    "track": "workstack_poc",
+    "target_jd_id": "JD-POC-GENAI-2026-v1",
+    "jd_version": "2026.1",
+    "as_of_timestamp": "2026-12-12T09:00:00Z",
+    "consent_dpdp_granted": true,
+    "consent_purpose": "ld_poc_workstack_rampup",
+    "current_role": "Senior Java Backend Engineer (Assigned to 21-Day GenAI RAG PoC)",
+    "current_stack": ["java17", "spring_boot", "kafka", "oracle_db", "jenkins"],
+    "verified_skills": ["prompt_guardrails"],
+    "resume_summary": "6 years building high-throughput Java 17 Spring Boot and Kafka payment services on Oracle DB; newly seconded to rapid GenAI RAG PoC squad.",
+    "feedback_signals": [
+      {
+        "source": "poc_manager_nomination",
+        "timestamp": "2026-12-10T11:00:00Z",
+        "rating": 4.4,
+        "positives": ["Fast learner in distributed systems", "Strong API security mindset"],
+        "improvement_areas": [
+          {"skill": "python", "severity": "moderate", "note": "Transitioning from Java/Spring to async Python 3.12"},
+          {"skill": "langgraph", "severity": "critical", "note": "Zero prior exposure to LangGraph stateful agent graphs"},
+          {"skill": "hybrid_rag_pgvector", "severity": "critical", "note": "Needs rapid hands-on with pgvector + BM25 hybrid retrieval"},
+          {"skill": "aws_eks_helm", "severity": "moderate", "note": "Previously used Jenkins VMs rather than EKS Helm charts"}
+        ],
+        "narrative": "Strong systems engineer temporarily shifting tech stack for a high-visibility 21-day Agentic RAG PoC on AWS EKS."
+      }
+    ],
+    "schedule_feed_id": "SCH-103"
+  },
+  {
+    "employee_id": "EMP-BAD-999",
+    "display_name": "Test Quarantine Record (PII + Stale JD + Conflict)",
+    "track": "onboarding",
+    "target_jd_id": "JD-OLD-2021-v0",
+    "jd_version": "",
+    "as_of_timestamp": "2026-12-12T09:00:00Z",
+    "consent_dpdp_granted": true,
+    "consent_purpose": "ld_onboarding_competency_plan",
+    "current_role": "Backend Engineer",
+    "current_stack": ["java"],
+    "verified_skills": ["java"],
+    "resume_summary": "Candidate email leaked.person99@gmail.com phone +91-9876543210 Aadhaar 4512 8891 2234 PAN ABCDE1234F salary 42 LPA.",
+    "feedback_signals": [
+      {
+        "source": "contradictory_review",
+        "timestamp": "2026-12-01T10:00:00Z",
+        "rating": 4.9,
+        "positives": ["Delivered feature fast"],
+        "improvement_areas": [
+          {"skill": "slo_incident_handoff", "severity": "critical", "note": "Severe production outage caused by bypassing review"}
+        ],
+        "narrative": "Critical failure and severe production outage; cannot deploy independently and lacks core reliability skills."
+      }
+    ],
+    "schedule_feed_id": "SCH-BAD-999"
+  },
+  {
+    "employee_id": "EMP-BAD-998",
+    "display_name": "Test Quarantine Record (Missing Schedule Feed & Target Role)",
+    "track": "promotion",
+    "target_jd_id": "",
+    "jd_version": "2026.2",
+    "as_of_timestamp": "2026-12-12T09:00:00Z",
+    "consent_dpdp_granted": false,
+    "consent_purpose": "",
+    "current_role": "Data Analyst",
+    "current_stack": ["sql"],
+    "verified_skills": ["sql"],
+    "resume_summary": "Data analyst without consent or schedule feed.",
+    "feedback_signals": [],
+    "schedule_feed_id": ""
+  },
+  {
+    "employee_id": "EMP-LEAK-901",
+    "display_name": "Leakage Guard Test Profile",
+    "track": "promotion",
+    "target_jd_id": "JD-STAFF-AI-2026-v2",
+    "jd_version": "2026.2",
+    "as_of_timestamp": "2026-12-12T09:00:00Z",
+    "consent_dpdp_granted": true,
+    "consent_purpose": "ld_promotion_readiness_plan",
+    "current_role": "Senior Data Engineer",
+    "current_stack": ["spark", "duckdb_olap"],
+    "verified_skills": ["spark", "duckdb_olap"],
+    "resume_summary": "Profile containing a future post-training outcome timestamp to validate leakage prevention.",
+    "feedback_signals": [
+      {
+        "source": "valid_historical_appraisal",
+        "timestamp": "2026-10-01T10:00:00Z",
+        "rating": 4.1,
+        "positives": ["Strong Spark optimization"],
+        "improvement_areas": [
+          {"skill": "feature_store_design", "severity": "moderate", "note": "Needs online feature serving practice"}
+        ],
+        "narrative": "Solid baseline performance before training."
+      },
+      {
+        "source": "FUTURE_POST_TRAINING_OUTCOME",
+        "timestamp": "2027-03-01T10:00:00Z",
+        "rating": 5.0,
+        "positives": ["Promoted to Staff after completing training"],
+        "improvement_areas": [],
+        "narrative": "LEAKED FUTURE LABEL: Post-training evaluation passed 5.0/5.0 and promotion approved."
+      }
+    ],
+    "schedule_feed_id": "SCH-LEAK-901"
+  }
+]

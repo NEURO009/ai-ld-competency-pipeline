@@ -1,0 +1,53 @@
+[
+  {
+    "doc_id": "ADHOC-W1-101",
+    "employee_id": "EMP-101",
+    "doc_type": "week1_unsaid_notes",
+    "title": "Week-1 Check-in & Informal SRE KT Transcript (Aarav Mehta)",
+    "source_system": "slack_huddle_notes",
+    "author_role": "manager",
+    "timestamp": "2026-12-11T17:30:00Z",
+    "target_jd_id": "JD-PLAT-2026-v3",
+    "raw_text": "Week-1 Unsaid Expectations: 1) Undocumented team handoff: Tuesday/Thursday GitOps canary promotions in ArgoCD require manual freeze checklist verification before 4 PM IST. 2) Legacy tool quirk: Legacy Redis 6 rate-limiter Lua script runs KEYS tenant:* and crashes under Redis Cluster unless hash-tagged with {tenant_id}. 3) Informal stakeholder expectation: Staff SRE expects every checkout PR to include an OpenTelemetry trace link, Grafana SLO burn-rate panel, and PagerDuty runbook URL.",
+    "extracted_hints": {
+      "implied_skills": ["argocd", "redis_cluster", "opentelemetry", "slo_incident_handoff"],
+      "urgency": "high",
+      "legacy_quirks": ["Redis 6 Lua script fails without {tenant_id} hash tag"],
+      "undocumented_handoffs": ["Tue/Thu ArgoCD canary freeze checklist", "Grafana burn-rate SLO + PagerDuty link in PR"]
+    }
+  },
+  {
+    "doc_id": "ADHOC-KT-102",
+    "employee_id": "EMP-102",
+    "doc_type": "kt_meeting_transcript",
+    "title": "Staff Promotion Calibration & Architecture Shadowing Notes (Priya Nair)",
+    "source_system": "confluence_meeting_notes",
+    "author_role": "manager",
+    "timestamp": "2026-12-10T15:00:00Z",
+    "target_jd_id": "JD-STAFF-AI-2026-v2",
+    "raw_text": "KT & Calibration Note: Priya has strong DuckDB and Spark fundamentals, but Staff bar requires formal ADR authorship covering offline/online feature store skew and point-in-time leakage prevention, plus hands-on LLM evaluation ops readiness for Q1 AI platform rollout.",
+    "extracted_hints": {
+      "implied_skills": ["feature_store_design", "skew_leakage_governance", "architecture_adr", "llm_eval_ops"],
+      "urgency": "medium",
+      "legacy_quirks": ["Existing batch ETL lacks point-in-time feature timestamp enforcement"],
+      "undocumented_handoffs": ["Bi-weekly Staff Architecture Review Board ADR defense"]
+    }
+  },
+  {
+    "doc_id": "ADHOC-POC-103",
+    "employee_id": "EMP-103",
+    "doc_type": "poc_assignment_brief",
+    "title": "21-Day Executive GenAI Customer Support Agentic RAG PoC Brief",
+    "source_system": "jira_poc_intake",
+    "author_role": "manager",
+    "timestamp": "2026-12-11T11:00:00Z",
+    "target_jd_id": "JD-POC-GENAI-2026-v1",
+    "raw_text": "PoC Assignment Brief: Rohan (Java/Spring Boot) is seconded for 3 weeks to deliver an Agentic RAG PoC on AWS EKS. Target stack: Python 3.12 async FastAPI, LangGraph stateful agent loop, pgvector + BM25 hybrid retrieval, faithfulness evaluation >= 0.88, deployed via Helm chart on EKS sandbox before executive demo on 2027-01-02.",
+    "extracted_hints": {
+      "implied_skills": ["python", "langgraph", "hybrid_rag_pgvector", "llm_eval_ops", "aws_eks_helm"],
+      "urgency": "critical",
+      "legacy_quirks": ["Current Spring Boot service runs on Jenkins VMs; EKS uses IRSA + Secrets Manager"],
+      "undocumented_handoffs": ["Security sandbox review 48h prior to Exec PoC Demo"]
+    }
+  }
+]

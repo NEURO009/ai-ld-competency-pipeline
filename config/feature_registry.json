@@ -1,0 +1,130 @@
+{
+  "registry_version": "fs-v2.1.0",
+  "owner": "Enterprise L&D Data & AI Platform Team",
+  "point_in_time_key": "as_of_timestamp",
+  "skew_prevention_strategy": "Single shared pure-Python transformation module (src/features/transforms.py) executed identically for offline batch backfill (DuckDB) and online low-latency serving (SQLite + FastAPI).",
+  "leakage_prevention_strategy": "Strict event_timestamp <= decision_cutoff_ts check; post-training evaluation scores, future appraisals, and promotion outcomes are stripped at Silver->Feature boundary and audited.",
+  "fairness_prevention_strategy": "Rotational shifts and approved leave modulate schedule dates/weekly capacity only; competency fitment and promotion readiness features are strictly invariant to leave days and shift rotation.",
+  "features": [
+    {
+      "name": "jd_skill_match_score",
+      "group": "fitment_gap",
+      "dtype": "float",
+      "range": [0.0, 1.0],
+      "sources": ["silver.employee_profiles", "silver.job_descriptions"],
+      "formula": "|required_skills ∩ employee_skills| / max(1, |required_skills|)",
+      "skew_guard": "Normalized lowercase skill taxonomy lookup in transforms.py",
+      "leakage_guard": "Uses only skills verified at or before as_of_timestamp"
+    },
+    {
+      "name": "semantic_resume_jd_sim",
+      "group": "fitment_gap",
+      "dtype": "float",
+      "range": [0.0, 1.0],
+      "sources": ["silver.employee_profiles.resume_summary", "silver.job_descriptions.role_summary"],
+      "formula": "Cosine similarity over shared L2-normalized character/word n-gram TF-IDF vector",
+      "skew_guard": "Deterministic vocabulary built from frozen catalogue/JD corpus",
+      "leakage_guard": "Excludes post-training project deliverables"
+    },
+    {
+      "name": "feedback_strength_score",
+      "group": "fitment_gap",
+      "dtype": "float",
+      "range": [0.0, 1.0],
+      "sources": ["silver.employee_profiles.feedback_signals"],
+      "formula": "Normalized mean of verified positive/appraisal ratings (rating / 5.0)",
+      "skew_guard": "Shared clip & scale [0, 1] helper",
+      "leakage_guard": "Filters out feedback with timestamp > decision_cutoff_ts"
+    },
+    {
+      "name": "improvement_severity_score",
+      "group": "fitment_gap",
+      "dtype": "float",
+      "range": [0.0, 1.0],
+      "sources": ["silver.employee_profiles.feedback_signals", "silver.adhoc_reconciled"],
+      "formula": "min(1.0, weighted_sum(improvement_areas) / max_expected_gaps)",
+      "skew_guard": "Shared severity weight map (critical=1.0, moderate=0.6, minor=0.3)",
+      "leakage_guard": "Excludes post-plan rubric failure signals"
+    },
+    {
+      "name": "week1_unsaid_delta_score",
+      "group": "fitment_gap",
+      "dtype": "float",
+      "range": [0.0, 1.0],
+      "sources": ["silver.adhoc_reconciled", "silver.employee_profiles.skills"],
+      "formula": "|unsaid_expectations_skills \\ employee_skills| / max(1, |unsaid_expectations_skills|)",
+      "skew_guard": "Only applicable to onboarding/early transition; 0.0 for tracks without Week-1 notes",
+      "leakage_guard": "Bounded to Week-1 check-in cutoff"
+    },
+    {
+      "name": "promotion_readiness_gap",
+      "group": "fitment_gap",
+      "dtype": "float",
+      "range": [0.0, 1.0],
+      "sources": ["silver.employee_profiles", "silver.job_descriptions"],
+      "formula": "max(0.0, target_competency_bar - (0.6 * jd_skill_match_score + 0.4 * feedback_strength_score))",
+      "skew_guard": "Invariant to leave_days and shift_type (fairness parity)",
+      "leakage_guard": "Never reads promotion_committee_outcome"
+    },
+    {
+      "name": "workstack_delta_score",
+      "group": "fitment_gap",
+      "dtype": "float",
+      "range": [0.0, 1.0],
+      "sources": ["silver.employee_profiles.current_stack", "silver.adhoc_reconciled.target_stack"],
+      "formula": "|target_stack \\ current_stack| / max(1, |target_stack|)",
+      "skew_guard": "Canonical stack alias resolution in transforms.py",
+      "leakage_guard": "Captured at PoC tagging time only"
+    },
+    {
+      "name": "ramp_up_urgency_index",
+      "group": "fitment_gap",
+      "dtype": "float",
+      "range": [0.0, 1.0],
+      "sources": ["silver.schedule_feeds", "silver.employee_profiles"],
+      "formula": "min(1.0, (1.0 - jd_skill_match_score + 0.5 * workstack_delta_score) * (30.0 / max(7.0, days_to_target_milestone)))",
+      "skew_guard": "Identical milestone day-delta formula offline & online",
+      "leakage_guard": "Uses scheduled target milestone date, never actual completion date"
+    },
+    {
+      "name": "weekly_available_hours",
+      "group": "schedule_capacity",
+      "dtype": "float",
+      "range": [0.0, 20.0],
+      "sources": ["silver.schedule_feeds"],
+      "formula": "max(0.0, base_study_hours - crunch_deduction_hours - leave_deduction_hours)",
+      "skew_guard": "Shared capacity arithmetic in transforms.py",
+      "leakage_guard": "Point-in-time schedule snapshot"
+    },
+    {
+      "name": "high_load_window_ratio",
+      "group": "schedule_capacity",
+      "dtype": "float",
+      "range": [0.0, 1.0],
+      "sources": ["silver.schedule_feeds"],
+      "formula": "high_load_weeks / max(1, planning_horizon_weeks)",
+      "skew_guard": "Fixed 8-week horizon normalization",
+      "leakage_guard": "Pre-declared sprint/release/PoC calendar events only"
+    },
+    {
+      "name": "days_to_target_milestone",
+      "group": "schedule_capacity",
+      "dtype": "int",
+      "range": [1, 365],
+      "sources": ["silver.schedule_feeds", "silver.employee_profiles"],
+      "formula": "(target_milestone_date - as_of_date).days",
+      "skew_guard": "UTC ISO date parsing",
+      "leakage_guard": "Uses target SLA date, not post-hoc actual date"
+    },
+    {
+      "name": "shift_adjusted_bandwidth_norm",
+      "group": "schedule_capacity",
+      "dtype": "float",
+      "range": [0.0, 1.0],
+      "sources": ["silver.schedule_feeds"],
+      "formula": "min(1.0, weekly_available_hours / 8.0)",
+      "skew_guard": "Used solely for pacing/scheduling, blocked from fitment scoring",
+      "leakage_guard": "Point-in-time bandwidth feed"
+    }
+  ]
+}

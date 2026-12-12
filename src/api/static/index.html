@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enterprise AI L&D Competency & Progression Pipeline</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #131b31;
+      --surface-2: #1b2644;
+      --border: #2a3960;
+      --text: #eaf0ff;
+      --muted: #9eb0d6;
+      --accent: #4f8cff;
+      --accent-2: #22d3ee;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand h1 { margin: 0; font-size: 1.15rem; font-weight: 700; letter-spacing: 0.2px; }
+    .brand p { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
+    .actions { display: flex; gap: 10px; align-items: center; }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+    button:hover { opacity: 0.92; }
+    button:active { transform: translateY(1px); }
+    button.secondary { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+    button.warn { background: #d97706; }
+    button.danger { background: #dc2626; }
+    button.ok { background: #16a34a; }
+
+    nav.tabs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 28px 0;
+      background: #0e1528;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border-radius: 8px 8px 0 0;
+      padding: 10px 16px;
+      border: 1px solid transparent;
+      border-bottom: none;
+      font-weight: 600;
+    }
+    .tab-btn.active {
+      background: var(--bg);
+      color: var(--accent-2);
+      border-color: var(--border);
+    }
+
+    main { padding: 22px 28px; max-width: 1400px; margin: 0 auto; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .grid { display: grid; gap: 16px; }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .card h2, .card h3 { margin: 0 0 10px; font-size: 1rem; color: #f8fafc; }
+    .kpi-val { font-size: 1.75rem; font-weight: 700; color: var(--accent-2); margin: 4px 0; }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .b-ok { background: rgba(34, 197, 94, 0.16); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .b-bad { background: rgba(239, 68, 68, 0.16); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .b-warn { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .b-info { background: rgba(79, 140, 255, 0.16); color: #93c5fd; border: 1px solid rgba(79, 140, 255, 0.35); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 8px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.76rem; text-transform: uppercase; }
+
+    select, input, textarea {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 0.85rem;
+    }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; }
+    pre {
+      background: #090d1a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      overflow-x: auto;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+    .shift-highlight { background: rgba(245, 158, 11, 0.12); }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 24px;
+      background: #1e293b;
+      border: 1px solid var(--accent-2);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      display: none;
+      z-index: 99;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Enterprise L&D Competency, Onboarding & Career Progression Platform</h1>
+      <p>End-to-End Governed Data & Feature Pipeline • Bronze / Silver / DuckDB OLAP / SQLite OLTP / Vector Store</p>
+    </div>
+    <div class="actions">
+      <button id="btn-run-clean" onclick="runPipeline(false)">Reset & Run Baseline (v1)</button>
+      <button id="btn-run-e2e" class="ok" onclick="runPipeline(true)">Run Full E2E + Events</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">1. Overview & CONOPS</button>
+    <button class="tab-btn" data-tab="quality" onclick="switchTab('quality')">2. Quality Gates & DPDP</button>
+    <button class="tab-btn" data-tab="features" onclick="switchTab('features')">3. Feature Store & Guards</button>
+    <button class="tab-btn" data-tab="plans" onclick="switchTab('plans')">4. Plans, Rubrics & RBAC</button>
+    <button class="tab-btn" data-tab="schedule" onclick="switchTab('schedule')">5. Live Schedule Recalc</button>
+    <button class="tab-btn" data-tab="governance" onclick="switchTab('governance')">6. Versioning & Drift</button>
+  </nav>
+
+  <main>
+    <!-- TAB 1 -->
+    <section id="tab-overview" class="panel active">
+      <div class="grid grid-4" id="overview-kpis"></div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>CONOPS & Human-AI Guardrails</h3>
+          <ul>
+            <li><strong>3 Journeys:</strong> New-Hire Onboarding (<code>EMP-101</code>), Internal Promotion (<code>EMP-102</code>), Work-Stack / PoC Shift (<code>EMP-103</code>).</li>
+            <li><strong>Human-in-the-Loop Posture:</strong> AI drafts personalized plans & evaluation rubrics; Managers & SME Assessors review and sign off.</li>
+            <li><strong>Must-Not-Do Boundaries:</strong> Never auto-approves promotions, never auto-fails probation, never penalizes rotational shifts or approved leave, and never leaks future outcomes.</li>
+            <li><strong>Run Modes:</strong> Batch (pre-joining / promo sweep), On-Demand (Week-1 / PoC tagging), Event-Driven (real-time schedule recalculation).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>OLAP Analytical Warehouse Summary (DuckDB)</h3>
+          <div id="olap-summary-table"></div>
+          <h3 style="margin-top:14px;">Fairness Parity Cohort Query</h3>
+          <div id="olap-fairness-table"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2 -->
+    <section id="tab-quality" class="panel">
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Silver Promoted Records (Passed Gates + DPDP Scrubbed)</h3>
+          <div id="silver-list"></div>
+        </div>
+        <div class="card">
+          <h3>Quarantine Zone (Blocked & Isolated Bad Records)</h3>
+          <div id="quarantine-list"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Live Quality Gate & PII Probe (Test Pass vs Quarantine)</h3>
+        <div class="row">
+          <label>Preset:
+            <select id="probe-preset" onchange="applyProbePreset()">
+              <option value="valid">Valid New Hire Record</option>
+              <option value="pii_conflict">Malformed: Exposed Aadhaar/PAN + Feedback Conflict</option>
+              <option value="stale_jd">Malformed: Deprecated 2021 JD + Missing Consent</option>
+            </select>
+          </label>
+          <button onclick="runProbe()">Run Quality Gate Check</button>
+        </div>
+        <div class="row">
+          <input id="probe-jd" value="JD-PLAT-2026-v3" placeholder="JD ID" />
+          <input id="probe-jdv" value="2026.3" placeholder="JD Version" />
+          <input id="probe-rating" type="number" step="0.1" value="4.2" style="width:90px" />
+          <input id="probe-narrative" value="Strong backend fundamentals." style="flex:1;min-width:260px" />
+        </div>
+        <textarea id="probe-resume" rows="2" style="width:100%;margin-bottom:10px;">Python FastAPI engineer with PostgreSQL experience.</textarea>
+        <div id="probe-output"></div>
+      </div>
+
+      <div class="card">
+        <h3>Adhoc Unstructured Document Reconciliation (Week-1 Unsaid Notes & PoC Briefs)</h3>
+        <div id="adhoc-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3 -->
+    <section id="tab-features" class="panel">
+      <div class="card">
+        <h3>Unified Feature Store (Offline DuckDB == Online SQLite Parity, Leakage & Fairness Guards)</h3>
+        <div id="features-table"></div>
+      </div>
+      <div class="card">
+        <h3>Feature Metadata Registry (<code>config/feature_registry.json</code>)</h3>
+        <div id="registry-table"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4 -->
+    <section id="tab-plans" class="panel">
+      <div class="card">
+        <div class="row">
+          <label>Employee Journey:
+            <select id="plan-emp-select" onchange="loadEmployeePlan()">
+              <option value="EMP-101">EMP-101 — Aarav Mehta (New-Hire Onboarding)</option>
+              <option value="EMP-102">EMP-102 — Priya Nair (Internal Promotion)</option>
+              <option value="EMP-103">EMP-103 — Rohan Kulkarni (21-Day GenAI PoC Shift)</option>
+              <option value="EMP-LEAK-901">EMP-LEAK-901 — Leakage Guard Verification</option>
+            </select>
+          </label>
+          <label>RBAC Persona View:
+            <select id="plan-role-select" onchange="loadEmployeePlan()">
+              <option value="ld_partner">L&D Partner (Redacted Feedback)</option>
+              <option value="manager">Reporting / Hiring Manager (Full Feedback)</option>
+              <option value="sme_assessor">SME Assessor (Rubric Focus)</option>
+              <option value="employee">Employee (Self View)</option>
+            </select>
+          </label>
+          <button class="ok" onclick="approvePlanAsManager()">Sign Off / Approve Plan (Manager)</button>
+        </div>
+        <div id="plan-rbac-panel"></div>
+      </div>
+      <div class="card">
+        <h3>Prerequisite-Ordered Training Modules & Attached Evaluation Rubrics</h3>
+        <div id="plan-modules-table"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5 -->
+    <section id="tab-schedule" class="panel">
+      <div class="card">
+        <h3>Event-Driven Dynamic Schedule Recalculation</h3>
+        <p style="color:var(--muted);font-size:0.86rem;margin-top:0;">
+          Simulate a real-time work-schedule disruption (e.g., 2-week release crunch reducing study bandwidth from 6.0 hrs/wk to 1.5 hrs/wk).
+          The engine recalculates weekly dates and evaluation checkpoints while preserving prerequisite DAG order and recording a versioned diff.
+        </p>
+        <div class="row">
+          <label>Employee:
+            <select id="evt-emp">
+              <option value="EMP-101">EMP-101 — Aarav Mehta (Onboarding)</option>
+              <option value="EMP-102">EMP-102 — Priya Nair (Promotion)</option>
+              <option value="EMP-103">EMP-103 — Rohan Kulkarni (GenAI PoC)</option>
+            </select>
+          </label>
+          <label>Event Type:
+            <select id="evt-type">
+              <option value="RELEASE_CRUNCH">RELEASE_CRUNCH (6h -> 1.5h)</option>
+              <option value="APPROVED_LEAVE">APPROVED_LEAVE (0h in leave week)</option>
+              <option value="POC_DEADLINE_AND_LOAD_SHIFT">POC_DEADLINE_AND_LOAD_SHIFT</option>
+            </select>
+          </label>
+          <label>Affected Weeks (comma):
+            <input id="evt-weeks" value="2,3" style="width:90px" />
+          </label>
+          <label>New Weekly Hrs:
+            <input id="evt-hours" type="number" step="0.5" value="1.5" style="width:90px" />
+          </label>
+          <button id="btn-trigger-event" class="warn" onclick="triggerScheduleEvent()">Trigger Schedule Disruption Event</button>
+          <button class="secondary" onclick="rollbackToV1()">Rollback Active Plan to v1</button>
+        </div>
+        <div id="schedule-diff-output"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6 -->
+    <section id="tab-governance" class="panel">
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Artifact & Schema Version Registry</h3>
+          <div id="version-registry-table"></div>
+        </div>
+        <div class="card">
+          <h3>RBAC Audit Trail (Last 15 Accesses)</h3>
+          <div id="rbac-audit-table"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Data & Concept Drift Monitoring (PSI, Rubric Pass Rate, Schedule Slippage, Unseen Stacks)</h3>
+        <div id="drift-panel"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 3000);
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
+      if (name === 'overview') loadOverview();
+      if (name === 'quality') loadQuality();
+      if (name === 'features') loadFeatures();
+      if (name === 'plans') loadEmployeePlan();
+      if (name === 'schedule') loadScheduleTab();
+      if (name === 'governance') loadGovernance();
+    }
+
+    async function runPipeline(withEvents) {
+      const res = await fetch(`/api/pipeline/run?reset=true&apply_sample_events=${withEvents}`, { method: 'POST' });
+      const data = await res.json();
+      showToast(`Pipeline ${data.run_id} completed (${data.ingestion_summary.counts.profiles_silver_passed} Silver, ${data.ingestion_summary.counts.profiles_quarantined} Quarantined)`);
+      await loadAllActive();
+    }
+
+    async function loadAllActive() {
+      await loadOverview();
+      await loadQuality();
+      await loadFeatures();
+      await loadEmployeePlan();
+      await loadScheduleTab();
+      await loadGovernance();
+    }
+
+    async function loadOverview() {
+      const data = await (await fetch('/api/overview')).json();
+      document.getElementById('overview-kpis').innerHTML = `
+        <div class="card"><div class="kpi-label">Silver Verified Profiles</div><div class="kpi-val">${data.counts.silver_employees}</div><div>DPDP masked & validated</div></div>
+        <div class="card"><div class="kpi-label">Quarantined Records</div><div class="kpi-val" style="color:#f87171">${data.counts.quarantined_records}</div><div>Blocked before Feature Store</div></div>
+        <div class="card"><div class="kpi-label">Reconciled Adhoc Docs</div><div class="kpi-val">${data.counts.adhoc_reconciled}</div><div>Week-1 unsaid & PoC briefs</div></div>
+        <div class="card"><div class="kpi-label">Schedule Recalculations</div><div class="kpi-val" style="color:#fbbf24">${data.counts.schedule_recalculations}</div><div>Versioned timeline diffs</div></div>
+      `;
+      document.getElementById('olap-summary-table').innerHTML = `
+        <table><thead><tr><th>Track</th><th>Versions</th><th>Latest</th><th>Avg Modules</th><th>Avg Hours</th></tr></thead><tbody>
+        ${data.olap_track_summary.map(r => `<tr><td><span class="badge b-info">${r.track}</span></td><td>${r.plan_versions}</td><td>v${r.latest_version}</td><td>${r.avg_modules}</td><td>${r.avg_hours}h</td></tr>`).join('')}
+        </tbody></table>`;
+      document.getElementById('olap-fairness-table').innerHTML = `
+        <table><thead><tr><th>Shift Type</th><th>Leave Cohort</th><th>Count</th><th>Avg JD Match</th><th>Avg Promo Gap</th></tr></thead><tbody>
+        ${data.olap_fairness_parity.map(r => `<tr><td>${r.shift_type}</td><td>${r.leave_cohort}</td><td>${r.employee_count}</td><td>${r.avg_jd_match}</td><td>${r.avg_promo_gap}</td></tr>`).join('')}
+        </tbody></table>`;
+    }
+
+    async function loadQuality() {
+      const data = await (await fetch('/api/quality-gates')).json();
+      document.getElementById('silver-list').innerHTML = `
+        <table><thead><tr><th>ID</th><th>Employee</th><th>Track</th><th>JD</th><th>DPDP Token</th></tr></thead><tbody>
+        ${data.silver_passed.map(p => `<tr><td class="mono">${p.employee_id}</td><td>${p.display_name}</td><td><span class="badge b-ok">${p.track}</span></td><td class="mono">${p.target_jd_id}</td><td class="mono">${p.dpdp_metadata.pii_token_id || ''}</td></tr>`).join('')}
+        </tbody></table>`;
+
+      document.getElementById('quarantine-list').innerHTML = data.quarantined.map(q => `
+        <div style="border:1px solid rgba(239,68,68,0.4);border-radius:8px;padding:10px;margin-bottom:10px;background:rgba(239,68,68,0.07)">
+          <div><strong>${q.employee_id}</strong> — ${q.display_name} <span class="badge b-bad">QUARANTINED</span></div>
+          <div class="mono" style="margin-top:4px;color:#fca5a5;">PII Detected & Masked: ${JSON.stringify(q.gate_result.pii_findings)}</div>
+          <ul style="margin:6px 0 0;padding-left:18px;font-size:0.82rem;">
+            ${q.gate_result.violations.map(v => `<li><code>${v.rule_id}</code> [${v.severity}]: ${v.message}</li>`).join('')}
+          </ul>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;">${q.gate_result.fallback_note}</div>
+        </div>`).join('');
+
+      document.getElementById('adhoc-list').innerHTML = `
+        <table><thead><tr><th>Doc ID</th><th>Employee</th><th>Type</th><th>Delta Skills Beyond JD</th><th>Legacy Quirks / Handoffs</th><th>Bronze Provenance</th></tr></thead><tbody>
+        ${data.adhoc_reconciled.map(d => `<tr>
+          <td class="mono">${d.doc_id}</td>
+          <td class="mono">${d.employee_id}</td>
+          <td><span class="badge b-info">${d.doc_type}</span></td>
+          <td class="mono">${d.all_implied_skills.join(', ')}</td>
+          <td>${[...d.legacy_quirks, ...d.undocumented_handoffs].join(' | ')}</td>
+          <td class="mono">${d.provenance.bronze_id}<br/>(${d.provenance.source_system})</td>
+        </tr>`).join('')}
+        </tbody></table>`;
+    }
+
+    function applyProbePreset() {
+      const p = document.getElementById('probe-preset').value;
+      if (p === 'valid') {
+        document.getElementById('probe-jd').value = 'JD-PLAT-2026-v3';
+        document.getElementById('probe-jdv').value = '2026.3';
+        document.getElementById('probe-rating').value = '4.2';
+        document.getElementById('probe-narrative').value = 'Strong backend fundamentals.';
+        document.getElementById('probe-resume').value = 'Python FastAPI engineer with PostgreSQL experience.';
+      } else if (p === 'pii_conflict') {
+        document.getElementById('probe-jd').value = 'JD-PLAT-2026-v3';
+        document.getElementById('probe-jdv').value = '2026.3';
+        document.getElementById('probe-rating').value = '4.9';
+        document.getElementById('probe-narrative').value = 'Severe production outage caused by bypassing code review.';
+        document.getElementById('probe-resume').value = 'Aadhaar 4512 8891 2234 PAN ABCDE1234F phone +91-9876543210.';
+      } else {
+        document.getElementById('probe-jd').value = 'JD-OLD-2021-v0';
+        document.getElementById('probe-jdv').value = '';
+        document.getElementById('probe-rating').value = '3.5';
+        document.getElementById('probe-narrative').value = 'Needs onboarding.';
+        document.getElementById('probe-resume').value = 'Legacy Java developer.';
+      }
+    }
+
+    async function runProbe() {
+      const preset = document.getElementById('probe-preset').value;
+      const body = {
+        target_jd_id: document.getElementById('probe-jd').value,
+        jd_version: document.getElementById('probe-jdv').value,
+        consent_dpdp_granted: preset !== 'stale_jd',
+        rating: parseFloat(document.getElementById('probe-rating').value),
+        narrative: document.getElementById('probe-narrative').value,
+        resume_summary: document.getElementById('probe-resume').value,
+      };
+      const res = await (await fetch('/api/quality-gates/probe', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(body),
+      })).json();
+      const g = res.gate_result;
+      const badge = g.passed ? '<span class="badge b-ok">PROMOTED_TO_SILVER</span>' : '<span class="badge b-bad">QUARANTINED</span>';
+      document.getElementById('probe-output').innerHTML = `
+        <div style="margin-top:8px;">Result: ${badge} | PII Findings: <code>${JSON.stringify(g.pii_findings)}</code></div>
+        <pre>${JSON.stringify(g.violations, null, 2)}</pre>`;
+    }
+
+    async function loadFeatures() {
+      const data = await (await fetch('/api/features')).json();
+      const rows = Object.entries(data.online_features).map(([eid, f]) => {
+        const par = data.skew_parity[eid];
+        const fair = data.fairness_invariance[eid];
+        return `<tr>
+          <td class="mono">${eid}</td>
+          <td><span class="badge b-info">${f.track}</span></td>
+          <td>${f.jd_skill_match_score}</td>
+          <td>${f.week1_unsaid_delta_score}</td>
+          <td>${f.promotion_readiness_gap}</td>
+          <td>${f.workstack_delta_score}</td>
+          <td>${f.weekly_available_hours}h</td>
+          <td>${f.leakage_blocked_count > 0 ? `<span class="badge b-warn">Blocked ${f.leakage_blocked_count} future label</span>` : '<span class="badge b-ok">Clean</span>'}</td>
+          <td>${par.parity_ok ? `<span class="badge b-ok">diff=${par.max_abs_diff}</span>` : '<span class="badge b-bad">SKEW</span>'}</td>
+          <td>${fair.fairness_invariant ? '<span class="badge b-ok">0.0 delta</span>' : '<span class="badge b-bad">BIAS</span>'}</td>
+        </tr>`;
+      }).join('');
+      document.getElementById('features-table').innerHTML = `
+        <table><thead><tr><th>Employee</th><th>Track</th><th>JD Match</th><th>Week1 Delta</th><th>Promo Gap</th><th>Stack Delta</th><th>Avail Hrs/Wk</th><th>Leakage Guard</th><th>Offline==Online</th><th>Fairness Guard</th></tr></thead><tbody>${rows}</tbody></table>`;
+
+      document.getElementById('registry-table').innerHTML = `
+        <table><thead><tr><th>Feature</th><th>Group</th><th>Formula</th><th>Skew Guard</th><th>Leakage Guard</th></tr></thead><tbody>
+        ${data.registry.features.map(f => `<tr><td class="mono">${f.name}</td><td>${f.group}</td><td class="mono">${f.formula}</td><td>${f.skew_guard}</td><td>${f.leakage_guard}</td></tr>`).join('')}
+        </tbody></table>`;
+    }
+
+    async function loadEmployeePlan() {
+      const empId = document.getElementById('plan-emp-select').value;
+      const role = document.getElementById('plan-role-select').value;
+      const res = await fetch(`/api/plans/${empId}?actor_role=${role}`);
+      if (!res.ok) {
+        document.getElementById('plan-rbac-panel').innerHTML = `<span class="badge b-bad">Not available</span>`;
+        return;
+      }
+      const data = await res.json();
+      const p = data.plan;
+      const prof = data.profile;
+      const feedbackHtml = prof.feedback_signals
+        ? `<span class="badge b-ok">Manager Access: Full Interview/Appraisal Signals Visible</span><pre>${JSON.stringify(prof.feedback_signals, null, 2)}</pre>`
+        : `<span class="badge b-warn">RBAC Redacted (${role}): Raw Notes Masked</span><pre>${JSON.stringify(prof.feedback_signals_redacted, null, 2)}</pre>`;
+
+      document.getElementById('plan-rbac-panel').innerHTML = `
+        <div class="row" style="margin-top:8px;">
+          <span class="badge b-info">${p.plan_id} v${p.plan_version}</span>
+          <span class="badge b-warn">${p.human_approval_status}</span>
+          <span style="color:var(--muted);font-size:0.82rem;">${p.must_not_do_guardrail}</span>
+        </div>
+        ${feedbackHtml}`;
+
+      document.getElementById('plan-modules-table').innerHTML = `
+        <table><thead><tr><th>#</th><th>Module</th><th>Prereqs</th><th>Week / Dates</th><th>Hrs</th><th>Evaluation Task & Rubric Criteria</th><th>Pass Bar / Reviewer</th></tr></thead><tbody>
+        ${p.modules.map(m => `<tr>
+          <td>${m.order_index}</td>
+          <td><strong>${m.title}</strong><br/><span class="mono" style="color:var(--muted)">${m.module_id}</span><br/><small style="color:#93c5fd">${m.rationale}</small></td>
+          <td class="mono">${m.prerequisites.length ? m.prerequisites.join(', ') : '—'}</td>
+          <td><strong>Week ${m.assigned_week}</strong><br/><span class="mono">${m.start_date} -> ${m.end_date}</span><br/>Checkpoint: <span class="mono">${m.checkpoint_date}</span></td>
+          <td>${m.duration_hours}h</td>
+          <td><strong>${m.evaluation_criteria.task_title}</strong> (${m.evaluation_criteria.deliverable_type})<ul style="margin:4px 0 0;padding-left:16px;">${m.evaluation_criteria.rubric_criteria.map(c => `<li>${c}</li>`).join('')}</ul></td>
+          <td><strong>>= ${m.evaluation_criteria.pass_threshold}/${m.evaluation_criteria.scale_max}</strong><br/><span class="badge b-info">${m.evaluation_criteria.reviewer_role}</span></td>
+        </tr>`).join('')}
+        </tbody></table>`;
+    }
+
+    async function approvePlanAsManager() {
+      const empId = document.getElementById('plan-emp-select').value;
+      const res = await fetch(`/api/plans/${empId}/human-review`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ reviewer_role: 'manager', status: 'APPROVED_BY_MANAGER_WITH_SME_RUBRIC', notes: 'Reviewed during walkthrough demo.' }),
+      });
+      if (res.ok) {
+        showToast(`Human sign-off recorded for ${empId}`);
+        loadEmployeePlan();
+      }
+    }
+
+    async function loadScheduleTab() {
+      const empId = document.getElementById('evt-emp').value;
+      const data = await (await fetch(`/api/plans/${empId}?actor_role=ld_partner`)).json();
+      if (data.timeline_diffs && data.timeline_diffs.length > 0) {
+        renderDiff(data.timeline_diffs[0]);
+      } else {
+        document.getElementById('schedule-diff-output').innerHTML = `<div style="color:var(--muted)">Active plan is at v${data.plan.plan_version}. Trigger a disruption event above to recalculate timelines live.</div>`;
+      }
+    }
+
+    function renderDiff(diff) {
+      document.getElementById('schedule-diff-output').innerHTML = `
+        <div class="row" style="margin-top:10px;">
+          <span class="badge b-warn">${diff.event_type}</span>
+          <span class="badge b-info">v${diff.from_version} -> v${diff.to_version}</span>
+          <span class="badge b-ok">Latency: ${diff.latency_ms} ms</span>
+          <span class="badge b-ok">Prerequisite DAG Preserved: ${diff.prerequisite_order_preserved}</span>
+        </div>
+        <div style="margin-bottom:8px;color:var(--muted);">${diff.description}</div>
+        <table><thead><tr><th>Module</th><th>Old Week</th><th>New Week</th><th>Old Checkpoint</th><th>New Checkpoint</th><th>Shift (Days)</th></tr></thead><tbody>
+        ${diff.module_diffs.map(m => `<tr class="${m.shifted ? 'shift-highlight' : ''}">
+          <td><strong>${m.title}</strong> <span class="mono">(${m.module_id})</span></td>
+          <td>Week ${m.old_week}</td>
+          <td><strong>Week ${m.new_week}</strong></td>
+          <td class="mono">${m.old_checkpoint}</td>
+          <td class="mono"><strong>${m.new_checkpoint}</strong></td>
+          <td>${m.shift_days > 0 ? `<span class="badge b-warn">+${m.shift_days}d</span>` : '<span class="badge b-ok">0d</span>'}</td>
+        </tr>`).join('')}
+        </tbody></table>`;
+    }
+
+    async function triggerScheduleEvent() {
+      const empId = document.getElementById('evt-emp').value;
+      const evtType = document.getElementById('evt-type').value;
+      const weeks = document.getElementById('evt-weeks').value.split(',').map(x => parseInt(x.trim(), 10)).filter(x => !isNaN(x));
+      const newHours = parseFloat(document.getElementById('evt-hours').value);
+      const payload = {
+        event_id: `EVT-LIVE-${Date.now()}`,
+        employee_id: empId,
+        event_type: evtType,
+        timestamp: new Date().toISOString(),
+        description: `Live schedule disruption (${evtType}): Weeks ${weeks.join(', ')} capacity reduced to ${newHours} hrs/wk.`,
+        affected_weeks: weeks,
+        new_weekly_hours: newHours,
+        milestone_shift_days: 0,
+      };
+      const res = await (await fetch('/api/schedule/event', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(payload),
+      })).json();
+      renderDiff(res.timeline_diff);
+      showToast(`Recalculated ${empId} to v${res.timeline_diff.to_version} in ${res.timeline_diff.latency_ms} ms`);
+    }
+
+    async function rollbackToV1() {
+      const empId = document.getElementById('evt-emp').value;
+      const res = await fetch(`/api/plans/${empId}/rollback/1`, { method: 'POST' });
+      if (res.ok) {
+        showToast(`Rolled back ${empId} to Plan v1`);
+        loadScheduleTab();
+      }
+    }
+
+    async function loadGovernance() {
+      const ov = await (await fetch('/api/overview')).json();
+      const drift = await (await fetch('/api/monitoring/drift')).json();
+      document.getElementById('version-registry-table').innerHTML = `
+        <table><thead><tr><th>Artifact</th><th>Version</th><th>Metadata</th></tr></thead><tbody>
+        ${ov.versions.map(v => `<tr><td class="mono">${v.artifact_key}</td><td><span class="badge b-info">${v.version}</span></td><td class="mono">${JSON.stringify(v.metadata)}</td></tr>`).join('')}
+        </tbody></table>`;
+      document.getElementById('rbac-audit-table').innerHTML = `
+        <table><thead><tr><th>Role</th><th>Resource</th><th>Employee</th><th>Decision</th></tr></thead><tbody>
+        ${ov.rbac_logs.map(l => `<tr><td>${l.actor_role}</td><td class="mono">${l.resource}</td><td class="mono">${l.employee_id}</td><td><span class="badge ${l.decision.includes('DENIED') ? 'b-bad' : 'b-ok'}">${l.decision}</span></td></tr>`).join('')}
+        </tbody></table>`;
+
+      document.getElementById('drift-panel').innerHTML = `
+        <div class="row">
+          <span class="badge b-info">Baseline: ${drift.baseline_cohort} (n=${drift.baseline_count})</span>
+          <span class="badge b-warn">Rubric Pass Rate: ${drift.baseline_rubric_pass_rate} -> ${drift.current_rubric_pass_rate}</span>
+          <span class="badge b-warn">Avg Schedule Slippage: ${drift.current_avg_schedule_slippage}</span>
+          <span class="badge b-bad">Retraining Triggered: ${drift.retraining_recommended}</span>
+        </div>
+        <table><thead><tr><th>Monitored Feature</th><th>PSI Score</th><th>Status</th></tr></thead><tbody>
+        ${Object.entries(drift.psi_metrics).map(([k, v]) => `<tr><td class="mono">${k}</td><td>${v.psi}</td><td><span class="badge ${v.status === 'OK' ? 'b-ok' : 'b-bad'}">${v.status}</span></td></tr>`).join('')}
+        </tbody></table>
+        <h4 style="margin:12px 0 6px;">Triggered Continual-Learning Alerts</h4>
+        <ul>${drift.alerts.map(a => `<li><span class="badge ${a.severity === 'CRITICAL' ? 'b-bad' : 'b-warn'}">${a.severity}</span> <strong>${a.type}</strong>: ${a.message}</li>`).join('')}</ul>`;
+    }
+
+    window.addEventListener('DOMContentLoaded', loadAllActive);
+  </script>
+</body>
+</html>
